@@ -29,7 +29,7 @@
   - PostgreSQL Database + RLS + Trigger tự tạo `profiles`
   - Realtime WebSocket (`postgres_changes` trên bảng `messages`)
   - Storage Bucket `media` (Public)
-- **Trợ lý AI:** Google Gemini API (`gemini-2.5-flash`) gọi qua Vercel Serverless Function `api/ai-chat.js` (ẩn tuyệt đối `GEMINI_API_KEY`).
+- **Trợ lý AI:** Google Gemini API (`gemini-3.5-flash-lite`) gọi qua Vercel Serverless Function `api/ai-chat.js` (ẩn tuyệt đối `GEMINI_API_KEY`).
 - **Thiết lập chạy Local (Bắt buộc):**
   1. **KHÔNG** mở file `.html` bằng cách click đúp (`file://`), bắt buộc chạy qua **Local Server**:
      - Test các trang HTML + Supabase: dùng extension **VS Code Live Server** (`http://127.0.0.1:5500`) hoặc `npx vercel dev` (`http://localhost:3000`).

@@ -1,0 +1,276 @@
+/* VNU-RENT AI — Floating Assistant Widget */
+.vnu-ai-widget {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 1080;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Nâng cao vị trí nút AI trên chat.html để không bao giờ che nút Gửi tin nhắn P2P */
+.vnu-ai-widget.vnu-ai-on-chat {
+  bottom: 92px;
+  right: 20px;
+}
+
+.vnu-ai-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 18px;
+  border: 2px solid #ffffff;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--ct-orange, #FF8800), var(--ct-yellow, #FFBA00));
+  color: #222222;
+  font-weight: 700;
+  font-size: 0.94rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.vnu-ai-toggle-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.vnu-ai-toggle-btn i {
+  font-size: 1.25rem;
+}
+
+.vnu-ai-panel {
+  position: absolute;
+  right: 0;
+  bottom: 64px;
+  width: 370px;
+  max-width: calc(100vw - 24px);
+  height: 520px;
+  max-height: calc(100vh - 130px);
+  background: #ffffff;
+  border: 1px solid var(--ct-border, #E5E5E5);
+  border-radius: 14px;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.18);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.vnu-ai-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--ct-yellow, #FFBA00);
+  color: #222222;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.vnu-ai-header-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.vnu-ai-header-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--ct-orange, #FF8800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.vnu-ai-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.vnu-ai-icon-btn {
+  border: none;
+  background: transparent;
+  color: #222222;
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.vnu-ai-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.vnu-ai-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  background: #f7f7f8;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.vnu-ai-msg {
+  display: flex;
+  flex-direction: column;
+  max-width: 88%;
+}
+
+.vnu-ai-msg.user {
+  align-self: flex-end;
+}
+
+.vnu-ai-msg.bot {
+  align-self: flex-start;
+}
+
+.vnu-ai-bubble {
+  padding: 9px 12px;
+  border-radius: 12px;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.vnu-ai-msg.user .vnu-ai-bubble {
+  background: #fff3d6;
+  border: 1px solid #ffe299;
+  color: #222222;
+  border-bottom-right-radius: 2px;
+}
+
+.vnu-ai-msg.bot .vnu-ai-bubble {
+  background: #ffffff;
+  border: 1px solid var(--ct-border, #E5E5E5);
+  color: #222222;
+  border-bottom-left-radius: 2px;
+}
+
+/* Thẻ gợi ý đồ dùng & yêu cầu mượn bên trong tin nhắn AI */
+.vnu-ai-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.vnu-ai-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border-radius: 8px;
+  border: 1px solid #ffe0a3;
+  background: #fffbf2;
+  text-decoration: none;
+  color: #222222;
+  transition: background-color 0.15s, transform 0.15s;
+}
+
+.vnu-ai-card:hover {
+  background: #fff3d6;
+  transform: translateY(-1px);
+  color: #222222;
+}
+
+.vnu-ai-card-img {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #eaeaea;
+  flex-shrink: 0;
+}
+
+.vnu-ai-card-body {
+  min-width: 0;
+  flex: 1;
+}
+
+.vnu-ai-card-title {
+  font-weight: 700;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vnu-ai-card-meta {
+  font-size: 0.78rem;
+  color: #666666;
+}
+
+/* Nút gợi ý câu hỏi nhanh */
+.vnu-ai-prompts {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 12px;
+  background: #ffffff;
+  border-top: 1px solid var(--ct-border, #E5E5E5);
+  white-space: nowrap;
+}
+
+.vnu-ai-prompt-chip {
+  border: 1px solid #e0e0e0;
+  background: #f4f4f4;
+  color: #333333;
+  font-size: 0.78rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.vnu-ai-prompt-chip:hover {
+  background: var(--ct-yellow, #FFBA00);
+  border-color: var(--ct-yellow-dark, #E5A700);
+}
+
+.vnu-ai-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: #ffffff;
+  border-top: 1px solid var(--ct-border, #E5E5E5);
+}
+
+.vnu-ai-form input {
+  flex: 1;
+  min-width: 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 575.98px) {
+  .vnu-ai-widget {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .vnu-ai-widget.vnu-ai-on-chat {
+    bottom: 84px;
+    right: 14px;
+  }
+
+  .vnu-ai-toggle-btn {
+    height: 46px;
+    padding: 0 14px;
+    font-size: 0.85rem;
+  }
+
+  .vnu-ai-panel {
+    width: calc(100vw - 24px);
+    height: 70vh;
+    max-height: 480px;
+  }
+}

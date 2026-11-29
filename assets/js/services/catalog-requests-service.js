@@ -15,6 +15,11 @@
     return `<time class="posted-date" datetime="${date.toISOString()}">Đăng ngày ${dateFormat.format(date)}</time>`;
   }
 
+  function formatDuration(value) {
+    const text = String(value || '').trim();
+    return /^\d+$/.test(text) ? `${text} ngày` : text;
+  }
+
   function itemCard(item, heading) {
     const price = window.formatRentPrice(item.price_amount, item.price_unit);
     const src = imageUrl(item.image_url) || imageUrl(window.VNU_CONFIG.DEFAULT_ITEM_IMAGE);
@@ -26,7 +31,7 @@
       <div class="item-copy">
         <${heading} class="card-name">${escape(item.title)}</${heading}>
         <span class="${window.getPriceClass(item.price_amount)}">${escape(price)}</span>
-        <span class="card-meta item-duration"><i class="bi bi-clock" aria-hidden="true"></i>${escape(item.duration)}</span>
+        <span class="card-meta item-duration"><i class="bi bi-clock" aria-hidden="true"></i>${escape(formatDuration(item.duration))}</span>
         <span class="card-meta"><i class="bi bi-geo-alt" aria-hidden="true"></i>${escape(item.area)}</span>
         ${postedDate(item.created_at)}
       </div>

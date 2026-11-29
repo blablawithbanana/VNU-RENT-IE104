@@ -3,7 +3,7 @@
   position: fixed;
   right: 22px;
   bottom: 22px;
-  z-index: 1080;
+  z-index: 1040;
   font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
 }
 
@@ -214,10 +214,20 @@
   display: flex;
   gap: 6px;
   overflow-x: auto;
-  padding: 8px 12px;
+  padding: 8px 16px 8px 12px;
   background: #ffffff;
   border-top: 1px solid var(--ct-border, #E5E5E5);
   white-space: nowrap;
+  scrollbar-width: thin;
+}
+
+.vnu-ai-prompts::-webkit-scrollbar {
+  height: 4px;
+}
+
+.vnu-ai-prompts::-webkit-scrollbar-thumb {
+  background: #dcdcdc;
+  border-radius: 2px;
 }
 
 .vnu-ai-prompt-chip {

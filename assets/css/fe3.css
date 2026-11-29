@@ -194,7 +194,15 @@
   padding: 20px 16px;
   text-align: center;
   height: 100%;
+  display: flex;
+  flex-direction: column;
   transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.profile-email-locked {
+  background-color: #f1f3f5 !important;
+  cursor: not-allowed;
+  color: #555555;
 }
 
 .about-cat-box:hover {
@@ -470,10 +478,11 @@
   display: flex;
   gap: 8px;
   overflow-x: auto;
-  padding: 8px 16px;
+  padding: 8px 20px 8px 16px;
   background-color: #ffffff;
   border-top: 1px solid var(--ct-border);
   white-space: nowrap;
+  scrollbar-width: thin;
 }
 
 .chat-quick-replies::-webkit-scrollbar {
@@ -561,6 +570,7 @@
 @media (max-width: 768px) {
   .chat-window-card {
     height: calc(100vh - 140px);
+    min-height: 440px;
     flex-direction: column;
   }
   .chat-sidebar {

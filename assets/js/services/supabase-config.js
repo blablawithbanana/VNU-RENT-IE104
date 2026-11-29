@@ -264,14 +264,24 @@ async function initGlobalNavbar() {
     }
   });
 
-  // Cập nhật nút Đăng nhập -> Profile nếu đã đăng nhập
-  const user = await window.getCurrentUser();
+// Cập nhật nút Đăng nhập -> Profile (ẩn tạm nếu đã có session để chống Auth flash)
   const authLink = document.getElementById('nav-auth-link');
   const userLabel = document.getElementById('nav-user-label');
+  const hasStoredSession = Object.keys(localStorage).some((k) => k.startsWith('sb-') && k.endsWith('-auth-token'));
+  if (hasStoredSession && authLink) authLink.classList.add('auth-pending');
+
+  let user = null;
+  try {
+    user = await window.getCurrentUser();
+    if (user && authLink && userLabel) {
+      authLink.href = 'profile.html';
+      userLabel.textContent = user.profile.username;
+    }
+  } finally {
+    if (authLink) authLink.classList.remove('auth-pending');
+  }
 
   if (user && authLink && userLabel) {
-    authLink.href = 'profile.html';
-    userLabel.textContent = user.profile.username;
 
     // Kiểm tra tin nhắn chưa đọc + lắng nghe Realtime để bật chấm đỏ trên mọi trang
     await window.refreshNavbarUnreadChat(user.id);

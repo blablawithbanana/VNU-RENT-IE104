@@ -147,7 +147,18 @@
 .item-photo .badge { position: absolute; left: .65rem; bottom: .65rem; }
 .item-copy, .request-card { padding: 1rem; }
 .item-copy { display: flex; flex-direction: column; flex: 1; gap: .45rem; }
-.card-name { margin: 0; font-size: 1.025rem; font-weight: 700; line-height: 1.4; }
+.card-name {
+  margin: 0;
+  font-size: 1.025rem;
+  font-weight: 700;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
 .card-meta { display: flex; align-items: baseline; gap: .45rem; font-size: .86rem; color: var(--ct-text-muted); }
 .item-copy .item-duration { margin-top: auto; padding-top: .4rem; }
 .posted-date { font-size: .8rem; color: var(--ct-text-muted); }

@@ -56,6 +56,16 @@
   };
 
   document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.btn-toggle-password').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      const input = document.getElementById(btn.getAttribute('data-target'));
+      const icon = btn.querySelector('i');
+      if (!input || !icon) return;
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      icon.className = showing ? 'bi bi-eye' : 'bi bi-eye-slash';
+      });
+    });
     const priceInput = document.getElementById('post-price-amount');
     const priceUnit = document.getElementById('post-price-unit');
     const pricePreview = document.getElementById('post-price-preview');

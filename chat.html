@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="assets/css/base.css">
   <!-- CSS Riêng của TV3 -->
   <link rel="stylesheet" href="assets/css/fe3.css">
+  <link rel="stylesheet" href="assets/css/ai-widget.css">
 </head>
 <body>
 
@@ -67,10 +68,15 @@
       <div class="chat-window-card">
         
         <!-- CỘT TRÁI: DANH SÁCH HỘI THOẠI -->
-        <aside class="chat-sidebar">
+      <aside class="chat-sidebar">
           <div class="chat-sidebar-header d-flex align-items-center justify-content-between">
             <span class="text-dark"><i class="bi bi-chat-left-text me-2 text-warning"></i>Hội thoại</span>
             <span class="badge bg-warning text-dark rounded-pill" id="chat-conv-count">0 cuộc trò chuyện</span>
+          </div>
+          <div class="chat-conversations-list" id="chat-conversations-list">
+            <div class="text-center py-4 text-muted small">
+              <span class="spinner-border spinner-border-sm text-warning me-1"></span>Đang tải hội thoại...
+            </div>
           </div>
         </aside>
 
@@ -78,30 +84,30 @@
         <section class="chat-main-pane">
           
           <!-- Header chat: Đối phương & Ngữ cảnh món đồ -->
-          <div class="chat-header">
-            <div class="d-flex align-items-center gap-2 min-w-0">
-              <img id="chat-partner-avatar" src="https://ui-avatars.com/api/?background=FFBA00&color=222222&bold=true&name=SV" alt="Đối tác" class="rounded-circle" style="width: 40px; height: 40px;">
-              <div>
-                <h6 class="mb-0 fw-bold text-dark text-truncate" id="chat-partner-name">Nguyễn Nam Anh (UIT)</h6>
-                <small class="text-muted d-flex align-items-center gap-1" id="chat-partner-sub">
-                  VNU-RENT Chat P2P
-                </small>
-              </div>
-            </div>
+              <div class="chat-header d-none">
+                <div class="d-flex align-items-center gap-2 min-w-0">
+                  <img id="chat-partner-avatar" src="https://ui-avatars.com/api/?background=FFBA00&color=222222&bold=true&name=SV" alt="Đối tác" class="rounded-circle" style="width: 40px; height: 40px;">
+                  <div>
+                    <h6 class="mb-0 fw-bold text-dark text-truncate" id="chat-partner-name">Chưa chọn đoạn chat</h6>
+                    <small class="text-muted d-flex align-items-center gap-1" id="chat-partner-sub">
+                      VNU-RENT Chat P2P
+                    </small>
+                  </div>
+                </div> 
 
             <!-- Thẻ ngữ cảnh món đồ đang hỏi mượn (#chat-item-context) -->
-            <div class="chat-item-context" id="chat-item-context">
-              <img src="https://images.unsplash.com/photo-1594980596870-8aa52a78d8cd?w=100&q=80" alt="Món đồ" class="chat-item-context-img">
-              <div class="text-truncate">
-                <div class="fw-semibold text-dark text-truncate" style="max-width: 170px;">Máy tính Casio FX-580VNX</div>
-                <small class="text-danger fw-bold">10.000đ / ngày</small>
-              </div>
-              <span class="badge bg-success ms-1 d-none d-md-inline-block">Còn trống</span>
+            <div class="chat-item-context d-none" id="chat-item-context"></div>
+          </div>
+
+          <!-- Danh sách tin nhắn cuộn dọc (#chat-messages-container) -->
+          <div class="chat-messages-container" id="chat-messages-container">
+            <div class="my-auto text-center py-5 px-3 text-muted">
+              <span class="spinner-border spinner-border-sm text-warning me-2"></span>Đang tải khung trò chuyện...
             </div>
           </div>
 
           <!-- Thanh nút gợi ý tin nhắn mẫu nhanh (#chat-quick-replies) -->
-          <div class="chat-quick-replies" id="chat-quick-replies">
+          <div class="chat-quick-replies d-none" id="chat-quick-replies">
             <button type="button" class="chat-quick-reply-btn" data-reply="Món này hiện tại còn cho mượn không bạn?">
               Món này còn không bạn?
             </button>
@@ -136,7 +142,7 @@
           </div>
 
           <!-- Form gửi tin nhắn (#chat-message-form) -->
-          <div class="chat-input-bar">
+          <div class="chat-input-bar d-none">
             <form id="chat-message-form" class="chat-input-wrapper">
               
               <!-- Nút đính kèm ảnh/video mở input file -->

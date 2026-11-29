@@ -20,7 +20,7 @@
     <nav class="navbar navbar-expand-lg ct-navbar" id="global-navbar">
       <div class="container">
         <a href="index.html" class="ct-brand d-flex align-items-center gap-2">
-          <i class="bi bi-bag-heart-fill text-danger"></i>
+          <i class="bi bi-bag-heart-fill" aria-hidden="true"></i>
           <span>VNU-RENT</span>
         </a>
 
@@ -41,7 +41,7 @@
               <a href="borrow-requests.html" class="nav-link ct-nav-link"><i class="bi bi-megaphone me-1"></i>Cần mượn</a>
             </li>
             <li class="nav-item">
-              <a href="chat.html" class="nav-link ct-nav-link active bg-white bg-opacity-50 position-relative" id="nav-chat-link">
+              <a aria-current="page" href="chat.html" class="nav-link ct-nav-link active position-relative" id="nav-chat-link">
                 <i class="bi bi-chat-dots me-1"></i>Chat
               </a>
             </li>
@@ -52,7 +52,7 @@
             </li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a href="post-item.html" class="btn btn-ct-orange d-block d-lg-inline-block" id="nav-post-btn">
-                <i class="bi bi-pencil-square me-1"></i>Đăng tin
+                <i class="bi bi-plus-lg me-1"></i>Đăng tin
               </a>
             </li>
           </ul>
@@ -70,8 +70,8 @@
         <!-- CỘT TRÁI: DANH SÁCH HỘI THOẠI -->
       <aside class="chat-sidebar">
           <div class="chat-sidebar-header d-flex align-items-center justify-content-between">
-            <span class="text-dark"><i class="bi bi-chat-left-text me-2 text-warning"></i>Hội thoại</span>
-            <span class="badge bg-warning text-dark rounded-pill" id="chat-conv-count">0 cuộc trò chuyện</span>
+            <h1 class="chat-title"><i class="bi bi-chat-left-text" aria-hidden="true"></i>Hội thoại</h1>
+            <span class="chat-count" id="chat-conv-count">0 cuộc trò chuyện</span>
           </div>
           <div class="chat-conversations-list" id="chat-conversations-list">
             <div class="text-center py-4 text-muted small">
@@ -150,13 +150,13 @@
                 <i class="bi bi-paperclip"></i>
               </label>
               <!-- Input file ẩn (#chat-media-input) -->
-              <input type="file" id="chat-media-input" accept="image/*,video/*" class="d-none">
+              <input type="file" id="chat-media-input" accept="image/*,video/*" class="visually-hidden" aria-label="Đính kèm ảnh hoặc video">
 
               <!-- Ô nhập nội dung tin nhắn (#chat-text-input) -->
-              <input type="text" id="chat-text-input" class="form-control" placeholder="Nhập tin nhắn trao đổi mượn đồ..." autocomplete="off">
+              <input type="text" aria-label="Nội dung tin nhắn" id="chat-text-input" class="form-control" placeholder="Nhập tin nhắn trao đổi mượn đồ..." autocomplete="off">
 
               <!-- Nút gửi tin nhắn (#chat-send-btn) -->
-              <button type="submit" id="chat-send-btn" class="btn btn-ct-orange d-flex align-items-center gap-1">
+              <button type="submit" aria-label="Gửi tin nhắn" id="chat-send-btn" class="btn btn-ct-orange d-flex align-items-center gap-1">
                 <i class="bi bi-send-fill"></i>
                 <span class="d-none d-sm-inline">Gửi</span>
               </button>
@@ -173,13 +173,14 @@
 
   <!-- FOOTER DÙNG CHUNG -->
   <footer class="ct-footer" id="global-footer">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="container footer-inner">
       <div>
-        <strong class="text-dark">Nền tảng cho mượn đồ dùng sinh viên Làng ĐHQG TP.HCM - VNU-RENT</strong>
-        <p class="mb-0 mt-1">Đồ án môn IE104 - Internet và Công nghệ Web | Trường ĐH Công nghệ Thông tin (UIT)</p>
+        <div class="footer-brand"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i>VNU-RENT</div>
+        <p class="mb-0">Chợ mượn đồ của sinh viên Làng ĐHQG TP.HCM</p>
       </div>
-      <div class="text-md-end">
-        <span>Nhóm 6 &copy; 2026</span>
+      <div class="footer-course">
+        <strong>UIT · IE104 · Nhóm 6</strong>
+        <p class="mb-0">Đồ án Internet và Công nghệ Web · © 2026</p>
       </div>
     </div>
   </footer>

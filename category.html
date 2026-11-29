@@ -21,7 +21,7 @@
     <nav class="navbar navbar-expand-lg ct-navbar" id="global-navbar">
       <div class="container">
         <a href="index.html" class="ct-brand d-flex align-items-center gap-2">
-          <i class="bi bi-bag-heart-fill text-danger"></i>
+          <i class="bi bi-bag-heart-fill" aria-hidden="true"></i>
           <span>VNU-RENT</span>
         </a>
 
@@ -53,7 +53,7 @@
             </li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a href="post-item.html" class="btn btn-ct-orange d-block d-lg-inline-block" id="nav-post-btn">
-                <i class="bi bi-pencil-square me-1"></i>Đăng tin
+                <i class="bi bi-plus-lg me-1"></i>Đăng tin
               </a>
             </li>
           </ul>
@@ -66,7 +66,7 @@
   <main id="app-main">
     <div class="container">
       <nav class="catalog-breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i class="bi bi-chevron-right" aria-hidden="true"></i>Danh mục</nav>
-      <h1 id="category-title" class="page-title">Tất cả đồ dùng</h1>
+      <div class="catalog-heading"><i class="bi bi-grid" aria-hidden="true"></i><h1 id="category-title" class="page-title">Tất cả đồ dùng</h1></div>
       <section aria-label="Bộ lọc đồ dùng" class="filter-panel">
         <div class="filter-keyword">
           <label class="form-label" for="category-search-input">Từ khóa</label>
@@ -104,13 +104,14 @@
 
   <!-- FOOTER DÙNG CHUNG -->
   <footer class="ct-footer" id="global-footer">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="container footer-inner">
       <div>
-        <strong class="text-dark">Nền tảng cho mượn đồ dùng sinh viên Làng ĐHQG TP.HCM - VNU-RENT</strong>
-        <p class="mb-0 mt-1">Đồ án môn IE104 - Internet và Công nghệ Web | Trường ĐH Công nghệ Thông tin (UIT)</p>
+        <div class="footer-brand"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i>VNU-RENT</div>
+        <p class="mb-0">Chợ mượn đồ của sinh viên Làng ĐHQG TP.HCM</p>
       </div>
-      <div class="text-md-end">
-        <span>Nhóm 6 &copy; 2026</span>
+      <div class="footer-course">
+        <strong>UIT · IE104 · Nhóm 6</strong>
+        <p class="mb-0">Đồ án Internet và Công nghệ Web · © 2026</p>
       </div>
     </div>
   </footer>

@@ -21,7 +21,7 @@
     <nav class="navbar navbar-expand-lg ct-navbar" id="global-navbar">
       <div class="container">
         <a href="index.html" class="ct-brand d-flex align-items-center gap-2">
-          <i class="bi bi-bag-heart-fill text-danger"></i>
+          <i class="bi bi-bag-heart-fill" aria-hidden="true"></i>
           <span>VNU-RENT</span>
         </a>
 
@@ -33,7 +33,7 @@
         <div class="collapse navbar-collapse justify-content-end" id="globalNavbarMenu">
           <ul class="navbar-nav align-items-lg-center gap-1 gap-lg-2 mt-2 mt-lg-0">
             <li class="nav-item">
-              <a href="index.html" class="nav-link ct-nav-link"><i class="bi bi-house-door me-1"></i>Trang chủ</a>
+              <a aria-current="page" href="index.html" class="nav-link ct-nav-link active"><i class="bi bi-house-door me-1"></i>Trang chủ</a>
             </li>
             <li class="nav-item">
               <a href="about.html" class="nav-link ct-nav-link"><i class="bi bi-info-circle me-1"></i>Giới thiệu</a>
@@ -53,7 +53,7 @@
             </li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a href="post-item.html" class="btn btn-ct-orange d-block d-lg-inline-block" id="nav-post-btn">
-                <i class="bi bi-pencil-square me-1"></i>Đăng tin
+                <i class="bi bi-plus-lg me-1"></i>Đăng tin
               </a>
             </li>
           </ul>
@@ -68,24 +68,34 @@
       <section class="catalog-hero" aria-labelledby="home-title">
         <div class="hero-copy">
           <p class="hero-location"><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Làng ĐHQG TP.HCM</p>
-          <h1 id="home-title">Cần gì, mượn ngay<br>trong Làng.</h1>
+          <h1 id="home-title">Cần gì, mượn ngay<br><em>trong Làng.</em></h1>
+          <p class="hero-intro">Tìm đồ học tập, đồ đi chơi và mượn từ sinh viên gần bạn.</p>
           <form id="search-form" class="home-search" action="category.html" method="get" role="search">
             <i class="bi bi-search" aria-hidden="true"></i>
             <label class="visually-hidden" for="search-input">Tên đồ dùng cần tìm</label>
-            <input type="search" id="search-input" name="q" placeholder="Bạn muốn mượn gì?">
+            <input type="search" id="search-input" name="q" placeholder="Bạn đang tìm món đồ nào?">
             <button class="btn fe1-primary" type="submit" id="search-btn">Tìm kiếm</button>
           </form>
         </div>
-        <div class="hero-photo" aria-hidden="true"></div>
+        <div class="hero-gallery" aria-label="Tìm nhanh theo món đồ">
+          <a class="hero-print print-camera" href="category.html?q=m%C3%A1y%20%E1%BA%A3nh">
+            <img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&amp;fit=crop&amp;w=640&amp;q=80" alt="" width="250" height="184">
+            <span>Máy ảnh <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+          </a>
+          <a class="hero-print print-audio" href="category.html?q=tai%20nghe">
+            <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&amp;fit=crop&amp;w=640&amp;q=80" alt="" width="250" height="184">
+            <span>Tai nghe <i class="bi bi-arrow-up-right" aria-hidden="true"></i></span>
+          </a>
+        </div>
       </section>
 
       <nav class="catalog-section" aria-labelledby="home-categories-title">
         <h2 id="home-categories-title" class="section-title">Khám phá danh mục</h2>
         <ul id="category-nav-list" class="category-tiles">
-          <li><a href="category.html?cat=dien-tu"><i class="bi bi-laptop category-icon" aria-hidden="true"></i>Điện tử<i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
-          <li><a href="category.html?cat=tai-lieu"><i class="bi bi-book category-icon" aria-hidden="true"></i>Tài liệu<i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
-          <li><a href="category.html?cat=quan-ao"><i class="bi bi-handbag category-icon" aria-hidden="true"></i>Quần áo<i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
-          <li><a href="category.html?cat=dung-cu"><i class="bi bi-tools category-icon" aria-hidden="true"></i>Dụng cụ<i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
+          <li><a href="category.html?cat=dien-tu"><i class="bi bi-laptop category-icon" aria-hidden="true"></i><span>Điện tử<small>Thiết bị, phụ kiện</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
+          <li><a href="category.html?cat=tai-lieu"><i class="bi bi-book category-icon" aria-hidden="true"></i><span>Tài liệu<small>Giáo trình, sách</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
+          <li><a href="category.html?cat=quan-ao"><i class="bi bi-handbag category-icon" aria-hidden="true"></i><span>Quần áo<small>Vest, áo dài</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
+          <li><a href="category.html?cat=dung-cu"><i class="bi bi-tools category-icon" aria-hidden="true"></i><span>Dụng cụ<small>Thực hành, dã ngoại</small></span><i class="bi bi-chevron-right" aria-hidden="true"></i></a></li>
         </ul>
       </nav>
 
@@ -115,13 +125,14 @@
 
   <!-- FOOTER DÙNG CHUNG -->
   <footer class="ct-footer" id="global-footer">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="container footer-inner">
       <div>
-        <strong class="text-dark">Nền tảng cho mượn đồ dùng sinh viên Làng ĐHQG TP.HCM - VNU-RENT</strong>
-        <p class="mb-0 mt-1">Đồ án môn IE104 - Internet và Công nghệ Web | Trường ĐH Công nghệ Thông tin (UIT)</p>
+        <div class="footer-brand"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i>VNU-RENT</div>
+        <p class="mb-0">Chợ mượn đồ của sinh viên Làng ĐHQG TP.HCM</p>
       </div>
-      <div class="text-md-end">
-        <span>Nhóm 6 &copy; 2026</span>
+      <div class="footer-course">
+        <strong>UIT · IE104 · Nhóm 6</strong>
+        <p class="mb-0">Đồ án Internet và Công nghệ Web · © 2026</p>
       </div>
     </div>
   </footer>

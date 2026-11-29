@@ -8,6 +8,7 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/ai-widget.css">
   <link rel="stylesheet" href="assets/css/fe2.css">
 </head>
 <body>
@@ -51,11 +52,11 @@
             <div id="post-image-preview" class="image-preview mt-3 d-none" aria-live="polite"></div>
           </div>
           <div class="mb-3">
-            <label for="post-title" class="form-label">Tên món đồ</label>
+            <label for="post-title" class="form-label">Tên món đồ <span class="text-danger">*</span></label>
             <input id="post-title" class="form-control" type="text" maxlength="150" placeholder="Ví dụ: Máy tính Casio FX-580VN X" required>
           </div>
           <div class="mb-3">
-            <label for="post-category" class="form-label">Danh mục</label>
+            <label for="post-category" class="form-label">Danh mục <span class="text-danger">*</span></label>
             <select id="post-category" class="form-select" required>
               <option value="">Chọn danh mục</option>
               <option value="dien-tu">Điện tử</option>
@@ -65,17 +66,17 @@
             </select>
           </div>
           <div class="mb-3">
-            <label for="post-description" class="form-label">Mô tả</label>
+            <label for="post-description" class="form-label">Mô tả <span class="text-danger">*</span></label>
             <textarea id="post-description" class="form-control" rows="5" maxlength="3000" placeholder="Tình trạng, đặc điểm và lưu ý khi mượn..." required></textarea>
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label for="post-price-amount" class="form-label">Giá cho mượn</label>
+              <label for="post-price-amount" class="form-label">Giá cho mượn <span class="text-danger">*</span></label>
               <input id="post-price-amount" class="form-control" type="number" min="0" step="1" value="0" required>
               <output id="post-price-preview" class="price-preview ct-price-free d-block mt-2" aria-live="polite">Miễn phí</output>
             </div>
             <div class="col-md-6">
-              <label for="post-price-unit" class="form-label">Đơn vị tính</label>
+              <label for="post-price-unit" class="form-label">Đơn vị tính <span class="text-danger">*</span></label>
               <select id="post-price-unit" class="form-select" required>
                 <option value="ngày">Ngày</option>
                 <option value="tuần">Tuần</option>
@@ -85,20 +86,20 @@
             </div>
           </div>
           <div class="mb-3 mt-3">
-            <label for="post-duration" class="form-label">Thời hạn cho mượn</label>
+            <label for="post-duration" class="form-label">Thời hạn cho mượn  <span class="text-danger">*</span></label>
             <input id="post-duration" class="form-control" type="text" maxlength="100" placeholder="Ví dụ: Tối đa 5 ngày" required>
           </div>
           <div class="mb-3">
-            <label for="post-area" class="form-label">Khu vực giao nhận</label>
+            <label for="post-area" class="form-label">Khu vực giao nhận <span class="text-danger">*</span></label>
             <select id="post-area" class="form-select" required><option value="">Chọn khu vực</option></select>
           </div>
           <div class="row g-3">
             <div class="col-md-6">
-              <label for="post-contact-name" class="form-label">Tên người liên hệ</label>
+              <label for="post-contact-name" class="form-label">Tên người liên hệ <span class="text-danger">*</span></label>
               <input id="post-contact-name" class="form-control" type="text" maxlength="100" required>
             </div>
             <div class="col-md-6">
-              <label for="post-contact-phone" class="form-label">Số điện thoại liên hệ</label>
+              <label for="post-contact-phone" class="form-label">Số điện thoại liên hệ <span class="text-danger">*</span></label>
               <input id="post-contact-phone" class="form-control" type="tel" maxlength="30" required>
             </div>
           </div>

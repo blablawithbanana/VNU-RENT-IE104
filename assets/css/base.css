@@ -88,13 +88,18 @@ main#app-main {
   padding: 24px 0 40px;
 }
 
-/* Footer dùng chung */
+/* Footer dùng chung (chừa khoảng đáy tránh bị nút nổi Trợ lý AI che) */
 .ct-footer {
   background-color: #FFFFFF;
   border-top: 1px solid var(--ct-border);
-  padding: 24px 0;
+  padding: 24px 0 84px;
   font-size: 0.9rem;
   color: var(--ct-text-muted);
+}
+
+/* Ẩn tạm nút Đăng nhập trong lúc đọc session để chống Auth flash */
+#nav-auth-link.auth-pending {
+  visibility: hidden;
 }
 
 /* Chuẩn hóa tỷ lệ ảnh thẻ sản phẩm & giá miễn phí dùng chung */

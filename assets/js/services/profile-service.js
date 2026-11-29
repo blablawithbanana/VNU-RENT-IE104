@@ -47,16 +47,18 @@
     const phoneInput = document.getElementById('profile-phone');
     const areaSelect = document.getElementById('profile-area');
 
-    if (avatarImg) {
-      avatarImg.src = user.profile.avatar_url || window.VNU_CONFIG.DEFAULT_AVATAR;
+if (avatarImg) {
+      const fallbackAvatar = `https://ui-avatars.com/api/?background=FFBA00&color=222222&bold=true&name=${encodeURIComponent(user.profile.username || 'SV')}`;
+      avatarImg.src = user.profile.avatar_url || fallbackAvatar;
     }
 
     if (usernameInput) {
       usernameInput.value = user.profile.username || '';
     }
 
-    if (emailInput) {
+if (emailInput) {
       emailInput.value = user.email || '';
+      emailInput.title = user.email || '';
     }
 
     if (phoneInput) {

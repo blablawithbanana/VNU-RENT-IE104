@@ -21,7 +21,7 @@
     <nav class="navbar navbar-expand-lg ct-navbar" id="global-navbar">
       <div class="container">
         <a href="index.html" class="ct-brand d-flex align-items-center gap-2">
-          <i class="bi bi-bag-heart-fill text-danger"></i>
+          <i class="bi bi-bag-heart-fill" aria-hidden="true"></i>
           <span>VNU-RENT</span>
         </a>
 
@@ -39,7 +39,7 @@
               <a href="about.html" class="nav-link ct-nav-link"><i class="bi bi-info-circle me-1"></i>Giới thiệu</a>
             </li>
             <li class="nav-item">
-              <a href="borrow-requests.html" class="nav-link ct-nav-link"><i class="bi bi-megaphone me-1"></i>Cần mượn</a>
+              <a aria-current="page" href="borrow-requests.html" class="nav-link ct-nav-link active"><i class="bi bi-megaphone me-1"></i>Cần mượn</a>
             </li>
             <li class="nav-item">
               <a href="chat.html" class="nav-link ct-nav-link position-relative" id="nav-chat-link">
@@ -53,7 +53,7 @@
             </li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a href="post-item.html" class="btn btn-ct-orange d-block d-lg-inline-block" id="nav-post-btn">
-                <i class="bi bi-pencil-square me-1"></i>Đăng tin
+                <i class="bi bi-plus-lg me-1"></i>Đăng tin
               </a>
             </li>
           </ul>
@@ -67,7 +67,7 @@
     <div class="container">
       <nav class="catalog-breadcrumb" aria-label="Đường dẫn"><a href="index.html">Trang chủ</a><i class="bi bi-chevron-right" aria-hidden="true"></i>Cần mượn</nav>
       <div class="section-heading requests-heading">
-        <h1 class="page-title">Sinh viên đang cần mượn</h1>
+        <div class="catalog-heading"><i class="bi bi-megaphone" aria-hidden="true"></i><h1 class="page-title">Sinh viên đang cần mượn</h1></div>
         <button class="btn fe1-primary" type="button" id="open-request-modal-btn" aria-haspopup="dialog"><i class="bi bi-plus-lg me-1" aria-hidden="true"></i>Đăng yêu cầu mượn</button>
       </div>
       <div id="requests-notice" class="d-none" role="status"></div>
@@ -82,6 +82,7 @@
         <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
           <div class="modal-content">
             <div class="modal-header">
+              <i class="bi bi-megaphone modal-symbol" aria-hidden="true"></i>
               <h2 class="modal-title fs-4" id="request-modal-title">Đăng yêu cầu mượn</h2>
               <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
             </div>
@@ -127,13 +128,14 @@
 
   <!-- FOOTER DÙNG CHUNG -->
   <footer class="ct-footer" id="global-footer">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="container footer-inner">
       <div>
-        <strong class="text-dark">Nền tảng cho mượn đồ dùng sinh viên Làng ĐHQG TP.HCM - VNU-RENT</strong>
-        <p class="mb-0 mt-1">Đồ án môn IE104 - Internet và Công nghệ Web | Trường ĐH Công nghệ Thông tin (UIT)</p>
+        <div class="footer-brand"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i>VNU-RENT</div>
+        <p class="mb-0">Chợ mượn đồ của sinh viên Làng ĐHQG TP.HCM</p>
       </div>
-      <div class="text-md-end">
-        <span>Nhóm 6 &copy; 2026</span>
+      <div class="footer-course">
+        <strong>UIT · IE104 · Nhóm 6</strong>
+        <p class="mb-0">Đồ án Internet và Công nghệ Web · © 2026</p>
       </div>
     </div>
   </footer>

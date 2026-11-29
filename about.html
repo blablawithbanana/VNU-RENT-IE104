@@ -21,7 +21,7 @@
     <nav class="navbar navbar-expand-lg ct-navbar" id="global-navbar">
       <div class="container">
         <a href="index.html" class="ct-brand d-flex align-items-center gap-2">
-          <i class="bi bi-bag-heart-fill text-danger"></i>
+          <i class="bi bi-bag-heart-fill" aria-hidden="true"></i>
           <span>VNU-RENT</span>
         </a>
 
@@ -36,7 +36,7 @@
               <a href="index.html" class="nav-link ct-nav-link"><i class="bi bi-house-door me-1"></i>Trang chủ</a>
             </li>
             <li class="nav-item">
-              <a href="about.html" class="nav-link ct-nav-link active bg-white bg-opacity-50"><i class="bi bi-info-circle me-1"></i>Giới thiệu</a>
+              <a aria-current="page" href="about.html" class="nav-link ct-nav-link active"><i class="bi bi-info-circle me-1"></i>Giới thiệu</a>
             </li>
             <li class="nav-item">
               <a href="borrow-requests.html" class="nav-link ct-nav-link"><i class="bi bi-megaphone me-1"></i>Cần mượn</a>
@@ -53,7 +53,7 @@
             </li>
             <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
               <a href="post-item.html" class="btn btn-ct-orange d-block d-lg-inline-block" id="nav-post-btn">
-                <i class="bi bi-pencil-square me-1"></i>Đăng tin
+                <i class="bi bi-plus-lg me-1"></i>Đăng tin
               </a>
             </li>
           </ul>
@@ -68,30 +68,20 @@
 
       <!-- 1. HERO BANNER: MỤC TIÊU RA ĐỜI -->
       <section class="about-hero">
-        <span class="badge bg-warning text-dark px-3 py-2 rounded-pill mb-3 fw-bold">
-          <i class="bi bi-stars me-1"></i>Giải pháp Kinh tế tuần hoàn Sinh viên
-        </span>
-        <h1 class="about-hero-title">
-          Kết nối &amp; Chia sẻ đồ dùng tại <span>Làng ĐHQG TP.HCM</span>
-        </h1>
-        <p class="lead text-muted mx-auto" style="max-width: 780px;">
-          <strong>VNU-RENT</strong> là nền tảng trao đổi và cho mượn đồ dùng ngang hàng (P2P) tiên phong dành riêng cho cộng đồng sinh viên các trường thuộc Đại học Quốc gia TP.HCM. Chúng tôi hướng tới việc giải quyết bài toán lãng phí tài nguyên, tiết kiệm chi phí sinh hoạt học tập và xây dựng một cộng đồng ký túc xá văn minh, gắn kết.
-        </p>
-        <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
-          <a href="index.html" class="btn btn-ct-orange px-4 py-2">
-            <i class="bi bi-search me-1"></i>Khám phá đồ dùng
-          </a>
-          <a href="post-item.html" class="btn btn-outline-dark px-4 py-2">
-            <i class="bi bi-plus-circle me-1"></i>Đăng tin cho mượn
-          </a>
+        <div class="about-copy">
+          <h1 class="about-hero-title">Chia sẻ đồ dùng<br>trong Làng ĐHQG.</h1>
+          <p>VNU-RENT kết nối sinh viên ĐHQG TP.HCM có đồ dùng rảnh với những bạn đang cần mượn. Một cuốn giáo trình, chiếc máy tính hay bộ dụng cụ có thể giúp nhiều người cùng tiết kiệm.</p>
+          <div class="d-flex gap-2 flex-wrap">
+            <a href="index.html" class="btn btn-ct-orange"><i class="bi bi-search me-1"></i>Khám phá đồ dùng</a>
+            <a href="post-item.html" class="btn about-secondary">Đăng tin cho mượn</a>
+          </div>
         </div>
+        <div class="about-photo" aria-hidden="true"></div>
       </section>
 
-      <!-- 2. BỐN NHÓM HÀNG TRỌNG TÂM -->
       <section class="mb-5">
-        <div class="text-center mb-4">
-          <h2 class="h3 fw-bold">4 Nhóm Hàng Trọng Tâm Của Sinh Viên</h2>
-          <p class="text-muted">Các danh mục đồ dùng thiết yếu được chia sẻ nhiều nhất quanh khuôn viên Làng Đại học</p>
+        <div class="mb-4">
+          <h2 class="h3 fw-bold">Danh mục sinh viên</h2>
         </div>
         <div class="row g-4">
           <!-- Hạng mục 1: Điện tử -->
@@ -102,12 +92,12 @@
               </div>
               <h5 class="fw-bold mb-2">Điện tử</h5>
               <p class="small text-muted mb-3">Hỗ trợ các kỳ thi và đồ án gấp rút khi thiết bị cá nhân gặp sự cố.</p>
-              <div class="badge bg-light text-dark border p-2 w-100 text-start">
+              <div class="about-examples mt-auto">
                 <small class="d-block text-truncate">&bull; Máy tính Casio FX-580VNX</small>
                 <small class="d-block text-truncate">&bull; Sạc dự phòng, chuột, bàn phím</small>
                 <small class="d-block text-truncate">&bull; Loa bluetooth thuyết trình</small>
               </div>
-              <a href="category.html?cat=dien-tu" class="btn btn-sm btn-outline-warning text-dark mt-3 w-100">
+              <a href="category.html?cat=dien-tu" class="btn about-category-link mt-3">
                 Xem đồ điện tử &rarr;
               </a>
             </div>
@@ -121,12 +111,12 @@
               </div>
               <h5 class="fw-bold mb-2">Tài liệu</h5>
               <p class="small text-muted mb-3">Tài liệu học tập, giáo trình chuyên ngành và đề cương ôn thi các khóa trước.</p>
-              <div class="badge bg-light text-dark border p-2 w-100 text-start">
+              <div class="about-examples mt-auto">
                 <small class="d-block text-truncate">&bull; Giáo trình Giải tích, Đại số</small>
                 <small class="d-block text-truncate">&bull; Đề cương ôn thi cuối kỳ</small>
                 <small class="d-block text-truncate">&bull; Sách ngoại ngữ TOEIC, IELTS</small>
               </div>
-              <a href="category.html?cat=tai-lieu" class="btn btn-sm btn-outline-warning text-dark mt-3 w-100">
+              <a href="category.html?cat=tai-lieu" class="btn about-category-link mt-3">
                 Xem tài liệu học tập &rarr;
               </a>
             </div>
@@ -140,12 +130,12 @@
               </div>
               <h5 class="fw-bold mb-2">Quần áo</h5>
               <p class="small text-muted mb-3">Trang phục sự kiện, chụp kỷ yếu hoặc học phần ngắn hạn chỉ dùng 1-2 lần.</p>
-              <div class="badge bg-light text-dark border p-2 w-100 text-start">
+              <div class="about-examples mt-auto">
                 <small class="d-block text-truncate">&bull; Áo vest thuyết trình đồ án</small>
                 <small class="d-block text-truncate">&bull; Áo dài kỷ yếu, lễ hội</small>
                 <small class="d-block text-truncate">&bull; Đồ giáo dục thể chất / QP</small>
               </div>
-              <a href="category.html?cat=quan-ao" class="btn btn-sm btn-outline-warning text-dark mt-3 w-100">
+              <a href="category.html?cat=quan-ao" class="btn about-category-link mt-3">
                 Xem quần áo sự kiện &rarr;
               </a>
             </div>
@@ -159,12 +149,12 @@
               </div>
               <h5 class="fw-bold mb-2">Dụng cụ</h5>
               <p class="small text-muted mb-3">Công cụ thực hành chuyên ngành, thiết bị dã ngoại và thể thao ngoài trời.</p>
-              <div class="badge bg-light text-dark border p-2 w-100 text-start">
+              <div class="about-examples mt-auto">
                 <small class="d-block text-truncate">&bull; Bộ thực hành mạch điện, IC</small>
                 <small class="d-block text-truncate">&bull; Lều cắm trại, bạt trải picnic</small>
                 <small class="d-block text-truncate">&bull; Vợt cầu lông, bộ tua vít đa năng</small>
               </div>
-              <a href="category.html?cat=dung-cu" class="btn btn-sm btn-outline-warning text-dark mt-3 w-100">
+              <a href="category.html?cat=dung-cu" class="btn about-category-link mt-3">
                 Xem dụng cụ thực hành &rarr;
               </a>
             </div>
@@ -175,7 +165,7 @@
       <!-- 3. QUY TRÌNH 4 BƯỚC MƯỢN ĐỒ AN TOÀN -->
       <section class="mb-5">
         <div class="text-center mb-4">
-          <h2 class="h3 fw-bold">Quy Trình 4 Bước Mượn Đồ An Toàn</h2>
+          <h2 class="h3 fw-bold">Bốn bước mượn đồ an toàn</h2>
           <p class="text-muted">Đơn giản, minh bạch và tiện lợi giữa các sinh viên cùng khu vực Làng Đại học</p>
         </div>
         <div class="row g-4">
@@ -229,7 +219,7 @@
       <!-- 4. CÂU HỎI THƯỜNG GẶP (FAQ ACCORDION) -->
       <section class="mb-5">
         <div class="text-center mb-4">
-          <h2 class="h3 fw-bold">Câu Hỏi Thường Gặp (FAQ)</h2>
+          <h2 class="h3 fw-bold">Câu hỏi thường gặp</h2>
           <p class="text-muted">Những điều bạn cần biết khi tham gia cộng đồng mượn đồ VNU-RENT</p>
         </div>
         <div class="row justify-content-center">
@@ -237,7 +227,7 @@
             <div class="accordion about-accordion" id="faqAccordion">
               
               <!-- Câu 1 -->
-              <div class="accordion-item mb-2 border rounded">
+              <div class="accordion-item mb-2">
                 <h3 class="accordion-header" id="headingOne">
                   <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
                     <i class="bi bi-question-circle-fill text-warning me-2"></i>1. Mượn đồ trên VNU-RENT có mất phí không?
@@ -251,7 +241,7 @@
               </div>
 
               <!-- Câu 2 -->
-              <div class="accordion-item mb-2 border rounded">
+              <div class="accordion-item mb-2">
                 <h3 class="accordion-header" id="headingTwo">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
                     <i class="bi bi-shield-check text-warning me-2"></i>2. Làm sao đảm bảo an toàn và uy tín giữa các sinh viên?
@@ -265,7 +255,7 @@
               </div>
 
               <!-- Câu 3 -->
-              <div class="accordion-item mb-2 border rounded">
+              <div class="accordion-item mb-2">
                 <h3 class="accordion-header" id="headingThree">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
                     <i class="bi bi-exclamation-triangle-fill text-warning me-2"></i>3. Nếu đồ dùng bị hư hỏng hoặc thất lạc trong quá trình mượn thì sao?
@@ -279,7 +269,7 @@
               </div>
 
               <!-- Câu 4 -->
-              <div class="accordion-item mb-2 border rounded">
+              <div class="accordion-item mb-2">
                 <h3 class="accordion-header" id="headingFour">
                   <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
                     <i class="bi bi-robot text-warning me-2"></i>4. Trợ lý AI VNU-RENT hỗ trợ tôi như thế nào?
@@ -300,8 +290,8 @@
       <!-- 5. THÔNG TIN NHÓM PHÁT TRIỂN (NHÓM 6 — UIT IE104) -->
       <section class="mb-4">
         <div class="text-center mb-4">
-          <span class="about-team-badge">Đồ Án Môn Học IE104 — Internet và Công nghệ Web</span>
-          <h2 class="h3 fw-bold">Đội Ngũ Phát Triển Dự Án — Nhóm 6</h2>
+          <span class="about-team-badge">Đồ án IE104 · Internet và Công nghệ Web</span>
+          <h2 class="h3 fw-bold">Thành viên Nhóm 6</h2>
           <p class="text-muted">Trường Đại học Công nghệ Thông tin — Đại học Quốc gia TP.HCM (UIT)</p>
         </div>
 
@@ -309,9 +299,7 @@
           <!-- Thành viên 1 -->
           <div class="col-lg-3 col-sm-6">
             <div class="about-team-card">
-              <div class="rounded-circle bg-warning bg-opacity-25 text-warning mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
-                <i class="bi bi-person-fill fs-2 text-dark"></i>
-              </div>
+              <span class="team-initials" aria-hidden="true">HH</span>
               <h6 class="fw-bold mb-1">Lê Huy Hoàng</h6>
               <div class="badge bg-secondary mb-2">Frontend — TV1</div>
               <p class="small text-muted mb-0">
@@ -323,9 +311,7 @@
           <!-- Thành viên 2 -->
           <div class="col-lg-3 col-sm-6">
             <div class="about-team-card">
-              <div class="rounded-circle bg-warning bg-opacity-25 text-warning mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
-                <i class="bi bi-person-fill fs-2 text-dark"></i>
-              </div>
+              <span class="team-initials" aria-hidden="true">NH</span>
               <h6 class="fw-bold mb-1">Đồng Nhật Hoàng</h6>
               <div class="badge bg-secondary mb-2">Frontend — TV2</div>
               <p class="small text-muted mb-0">
@@ -336,10 +322,8 @@
 
           <!-- Thành viên 3 -->
           <div class="col-lg-3 col-sm-6">
-            <div class="about-team-card border-warning">
-              <div class="rounded-circle bg-warning text-dark mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
-                <i class="bi bi-person-check-fill fs-2"></i>
-              </div>
+            <div class="about-team-card">
+              <span class="team-initials" aria-hidden="true">SH</span>
               <h6 class="fw-bold mb-1">Nguyễn Sỹ Hoàn</h6>
               <div class="badge bg-warning text-dark mb-2">Frontend — TV3</div>
               <p class="small text-muted mb-0">
@@ -351,9 +335,7 @@
           <!-- Nhóm trưởng -->
           <div class="col-lg-3 col-sm-6">
             <div class="about-team-card">
-              <div class="rounded-circle bg-warning bg-opacity-25 text-warning mx-auto d-flex align-items-center justify-content-center mb-3" style="width: 64px; height: 64px;">
-                <i class="bi bi-star-fill fs-2 text-warning"></i>
-              </div>
+              <span class="team-initials" aria-hidden="true">VH</span>
               <h6 class="fw-bold mb-1">Nguyễn Hữu Việt Hoàng</h6>
               <div class="badge bg-dark text-white mb-2">Lead &amp; BaaS</div>
               <p class="small text-muted mb-0">
@@ -369,13 +351,14 @@
 
   <!-- FOOTER DÙNG CHUNG -->
   <footer class="ct-footer" id="global-footer">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+    <div class="container footer-inner">
       <div>
-        <strong class="text-dark">Nền tảng cho mượn đồ dùng sinh viên Làng ĐHQG TP.HCM - VNU-RENT</strong>
-        <p class="mb-0 mt-1">Đồ án môn IE104 - Internet và Công nghệ Web | Trường ĐH Công nghệ Thông tin (UIT)</p>
+        <div class="footer-brand"><i class="bi bi-bag-heart-fill" aria-hidden="true"></i>VNU-RENT</div>
+        <p class="mb-0">Chợ mượn đồ của sinh viên Làng ĐHQG TP.HCM</p>
       </div>
-      <div class="text-md-end">
-        <span>Nhóm 6 &copy; 2026</span>
+      <div class="footer-course">
+        <strong>UIT · IE104 · Nhóm 6</strong>
+        <p class="mb-0">Đồ án Internet và Công nghệ Web · © 2026</p>
       </div>
     </div>
   </footer>

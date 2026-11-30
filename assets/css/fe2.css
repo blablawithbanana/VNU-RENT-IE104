@@ -31,7 +31,7 @@
 }
 .auth-card {
   max-width: 472px;
-  background: linear-gradient(160deg, #fff6dd, #fff 27%);
+  background: var(--ct-card-bg);
 }
 .auth-heading {
   margin-bottom: 23px;
@@ -46,8 +46,8 @@
   height: 54px;
   border-radius: 16px;
   color: var(--ct-text-main);
-  background: var(--ct-brand-gradient);
-  box-shadow: var(--ct-action-shadow);
+  background: var(--ct-yellow);
+  box-shadow: var(--ct-shadow-sm);
   font-size: 1.55rem;
 }
 .auth-tabs {
@@ -55,7 +55,7 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 4px;
   margin-bottom: 24px;
-  background: var(--ct-bg-gray);
+  background: var(--ct-surface-soft);
   border: 1px solid var(--ct-border);
   border-radius: 12px;
 }
@@ -70,8 +70,8 @@
 }
 .auth-tabs .nav-link.active {
   color: var(--ct-text-main);
-  background: white;
-  box-shadow: 0 2px 6px #19232b19;
+  background: var(--ct-card-bg);
+  box-shadow: var(--ct-shadow-sm);
 }
 .auth-form .form-label {
   font-weight: 600;
@@ -80,7 +80,7 @@
   min-height: 46px;
 }
 .btn-toggle-password {
-  border-color: #d8dee5;
+  border-color: var(--ct-border);
 }
 .auth-divider {
   display: flex;
@@ -105,18 +105,18 @@
 .oauth-options .btn {
   padding-block: 10px;
   color: var(--ct-text-main);
-  border-color: #d8dee5;
-  background: white;
+  border-color: var(--ct-border);
+  background: var(--ct-card-bg);
   font-size: 0.88rem;
 }
 .oauth-options .btn:hover {
-  background: var(--ct-bg-gray);
+  background: var(--ct-surface-soft);
 }
 .bi-google {
-  color: #a93e31;
+  color: var(--ct-red-price);
 }
 .bi-facebook {
-  color: #1864c4;
+  color: var(--ct-text-muted);
 }
 
 .post-group + .post-group {
@@ -142,18 +142,18 @@
 }
 .upload-area {
   padding: 20px;
-  border: 1px dashed #d9ac53;
+  border: 1px dashed var(--ct-yellow-dark);
   border-radius: var(--ct-radius);
-  background: #fffaf0;
+  background: var(--ct-soft);
 }
 .upload-icon {
   display: inline-block;
   margin-right: 6px;
-  color: #985a00;
+  color: var(--wada-sienna);
 }
 .upload-area input {
   margin-top: 4px;
-  background: white;
+  background: var(--ct-card-bg);
 }
 .image-preview img {
   display: block;
@@ -168,7 +168,7 @@
   align-items: baseline;
   gap: 8px;
   margin-top: 10px;
-  color: #9a243c;
+  color: var(--ct-red-price);
   font-size: 0.88rem;
 }
 .price-preview {
@@ -199,7 +199,7 @@
   align-self: start;
   overflow: hidden;
   border-radius: var(--ct-radius);
-  background: var(--ct-bg-gray);
+  background: var(--ct-surface-soft);
 }
 .detail-image {
   display: block;
@@ -223,7 +223,6 @@
 }
 .detail-price.ct-price-free {
   font-size: 1.1rem;
-  color: #08644c;
 }
 .detail-facts {
   display: grid;
@@ -234,7 +233,7 @@
 .detail-facts div {
   padding: 12px;
   border-radius: 10px;
-  background: var(--ct-bg-gray);
+  background: var(--ct-surface-soft);
 }
 .detail-facts dt {
   font-size: 0.75rem;
@@ -264,7 +263,7 @@
   font-size: 0.9rem;
 }
 .owner-info {
-  background: #fff8e9;
+  background: var(--wada-sienna-soft);
 }
 .owner-actions {
   border: 1px solid var(--ct-border);

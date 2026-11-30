@@ -32,11 +32,11 @@
   gap: 9px;
   min-height: 46px;
   padding: 5px 16px 5px 6px;
-  border: 2px solid white;
+  border: 2px solid var(--ct-card-bg);
   border-radius: 999px;
   background: var(--ct-text-main);
-  color: white;
-  box-shadow: 0 5px 18px #21272138;
+  color: var(--ct-card-bg);
+  box-shadow: var(--ct-shadow-md);
   font-weight: 600;
   font-size: 0.88rem;
   transition:
@@ -51,13 +51,13 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: var(--ct-brand-gradient);
+  background: var(--ct-yellow);
   color: var(--ct-text-main);
   font-size: 1.1rem;
 }
 .vnu-ai-toggle-btn:hover {
   transform: translateY(-2px);
-  box-shadow: var(--ct-shadow-hover);
+  box-shadow: var(--ct-shadow-md);
 }
 .vnu-ai-panel {
   position: absolute;
@@ -71,10 +71,10 @@
   overflow: hidden;
   border: 1px solid var(--ct-border);
   border-radius: var(--ct-radius);
-  background: white;
+  background: var(--ct-card-bg);
   box-shadow:
-    0 16px 50px #18243130,
-    var(--ct-shadow);
+    var(--ct-shadow-md),
+    var(--ct-shadow-sm);
 }
 .vnu-ai-header,
 .vnu-ai-header-title,
@@ -88,7 +88,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 13px 15px;
-  background: var(--ct-brand-gradient);
+  background: var(--ct-yellow);
 }
 .vnu-ai-header-title {
   gap: 9px;
@@ -113,7 +113,7 @@
   color: var(--ct-text-main);
 }
 .vnu-ai-icon-btn:hover {
-  background: #ffffff70;
+  background: var(--ct-soft);
 }
 .vnu-ai-messages {
   flex: 1;
@@ -123,7 +123,7 @@
   gap: 12px;
   padding: 16px;
   overflow-y: auto;
-  background: var(--ct-bg-gray);
+  background: var(--ct-chat-bg);
 }
 .vnu-ai-msg {
   display: flex;
@@ -145,12 +145,14 @@
 }
 .vnu-ai-msg.user .vnu-ai-bubble {
   border-bottom-right-radius: 4px;
-  background: #ffedbe;
+  background: var(--ct-message-bg);
+  color: var(--ct-text-main);
+  box-shadow: inset 0 0 0 1px var(--ct-message-border);
 }
 .vnu-ai-msg.bot .vnu-ai-bubble {
   border-bottom-left-radius: 4px;
   border: 1px solid var(--ct-border);
-  background: white;
+  background: var(--ct-card-bg);
 }
 .vnu-ai-cards {
   display: grid;
@@ -160,10 +162,10 @@
 .vnu-ai-card {
   gap: 10px;
   padding: 8px;
-  border: 1px solid #f1dfba;
+  border: 1px solid var(--ct-border);
   border-radius: 10px;
   color: var(--ct-text-main);
-  background: #fffbf2;
+  background: var(--ct-bg-gray);
   text-decoration: none;
 }
 .vnu-ai-card:hover {
@@ -197,11 +199,11 @@
 }
 .vnu-ai-prompt-chip {
   flex: none;
-  border: 1px solid #e5dac2;
+  border: 1px solid var(--ct-border);
   border-radius: 99px;
   padding: 6px 10px;
-  background: #fffbf2;
-  color: #714b15;
+  background: var(--ct-bg-gray);
+  color: var(--wada-sienna-dark);
   font-size: 0.76rem;
 }
 .vnu-ai-prompt-chip:hover {

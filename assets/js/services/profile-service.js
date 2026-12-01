@@ -248,11 +248,11 @@ if (emailInput) {
         </div>
       </div>
       <div class="profile-item-actions">
-        <button type="button" class="btn btn-sm ${isAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status" data-id="${item.id}" data-status="${item.status}">
+        <button type="button" class="btn btn-sm rounded-pill px-3 ${isAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status" data-id="${item.id}" data-status="${item.status}">
           <i class="bi ${isAvailable ? 'bi-lock' : 'bi-unlock'} me-1"></i>
           <span>${isAvailable ? 'Đánh dấu Đang cho mượn' : 'Đánh dấu Còn trống'}</span>
         </button>
-        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-item" data-id="${item.id}" title="Xóa tin này">
+        <button type="button" class="btn btn-sm rounded-pill px-2 btn-outline-danger btn-delete-item" data-id="${item.id}" title="Xóa tin này">
           <i class="bi bi-trash"></i>
         </button>
       </div>
@@ -285,7 +285,7 @@ if (emailInput) {
       button.setAttribute('data-status', newStatus);
       const isNowAvailable = newStatus === 'available';
 
-      button.className = `btn btn-sm ${isNowAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status`;
+      button.className = `btn btn-sm rounded-pill px-3 ${isNowAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status`;
       button.innerHTML = `
         <i class="bi ${isNowAvailable ? 'bi-lock' : 'bi-unlock'} me-1"></i>
         <span>${isNowAvailable ? 'Đánh dấu Đang cho mượn' : 'Đánh dấu Còn trống'}</span>
@@ -411,15 +411,15 @@ if (emailInput) {
       </div>
       <div class="profile-item-actions">
         ${isOpen ? `
-          <button type="button" class="btn btn-sm btn-outline-success btn-close-request" data-id="${req.id}">
+          <button type="button" class="btn btn-sm rounded-pill px-3 btn-outline-success btn-close-request" data-id="${req.id}">
             <i class="bi bi-check-circle me-1"></i>Đã mượn được
           </button>
         ` : `
-          <button type="button" class="btn btn-sm btn-secondary" disabled>
+          <button type="button" class="btn btn-sm rounded-pill px-3 btn-secondary" disabled>
             <i class="bi bi-check2-all me-1"></i>Đã hoàn thành
           </button>
         `}
-        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-request" data-id="${req.id}" title="Xóa yêu cầu này">
+        <button type="button" class="btn btn-sm rounded-pill px-2 btn-outline-danger btn-delete-request" data-id="${req.id}" title="Xóa yêu cầu này">
           <i class="bi bi-trash"></i>
         </button>
       </div>
@@ -448,7 +448,7 @@ if (emailInput) {
 
       if (error) throw error;
 
-      button.className = 'btn btn-sm btn-secondary';
+      button.className = 'btn btn-sm rounded-pill px-3 btn-secondary';
       button.innerHTML = '<i class="bi bi-check2-all me-1"></i>Đã hoàn thành';
       button.disabled = true;
 

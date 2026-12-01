@@ -135,7 +135,7 @@
             </div>
             <div class="d-flex flex-column gap-1">
               <span class="small fw-semibold text-dark">Tệp đính kèm sẵn sàng gửi</span>
-              <button type="button" class="btn btn-sm btn-outline-danger py-0 px-2" style="font-size: 0.8rem; width: fit-content;" onclick="window.clearChatMediaPreview()">
+              <button type="button" class="btn btn-sm btn-outline-danger rounded-pill py-0 px-3" style="font-size: 0.8rem; width: fit-content;" onclick="window.clearChatMediaPreview()">
                 <i class="bi bi-x me-1"></i>Hủy tệp này
               </button>
             </div>
@@ -153,10 +153,10 @@
               <input type="file" id="chat-media-input" accept="image/*,video/*" class="d-none">
 
               <!-- Ô nhập nội dung tin nhắn (#chat-text-input) -->
-              <input type="text" id="chat-text-input" class="form-control" placeholder="Nhập tin nhắn trao đổi mượn đồ..." autocomplete="off">
+              <input type="text" id="chat-text-input" class="form-control rounded-pill px-3" placeholder="Nhập tin nhắn trao đổi mượn đồ..." autocomplete="off">
 
               <!-- Nút gửi tin nhắn (#chat-send-btn) -->
-              <button type="submit" id="chat-send-btn" class="btn btn-ct-orange d-flex align-items-center gap-1">
+              <button type="submit" id="chat-send-btn" class="btn btn-ct-orange rounded-pill px-4 d-flex align-items-center gap-1 flex-shrink-0">
                 <i class="bi bi-send-fill"></i>
                 <span class="d-none d-sm-inline">Gửi</span>
               </button>

@@ -357,7 +357,7 @@
         : 'Bạn chưa có cuộc trò chuyện nào. Hãy chọn một món đồ và bấm <strong>Liên hệ</strong> để nhắn tin.';
       const actionBtn = hasContacts
         ? ''
-        : `<a href="index.html" class="btn btn-ct-orange btn-sm mt-2"><i class="bi bi-search me-1"></i>Khám phá đồ dùng</a>`;
+        : `<a href="index.html" class="btn btn-ct-orange rounded-pill px-4 py-2 mt-2"><i class="bi bi-search me-1"></i>Khám phá đồ dùng</a>`;
 
       container.innerHTML = `
         <div class="my-auto text-center py-5 px-3 text-muted">

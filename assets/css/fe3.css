@@ -4,22 +4,23 @@
 .fe3-card {
   background: #ffffff;
   border: 1px solid var(--ct-border);
-  border-radius: var(--ct-radius);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-  transition: all 0.2s ease;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.03);
+  transition: box-shadow 0.2s ease;
 }
 
 .fe3-card:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
 }
 
 .fe3-section-title {
+  display: inline-block;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: var(--ct-text-main);
   position: relative;
   padding-bottom: 8px;
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .fe3-section-title::after {
@@ -27,7 +28,7 @@
   position: absolute;
   left: 0;
   bottom: 0;
-  width: 48px;
+  width: 100%;
   height: 3px;
   background-color: var(--ct-orange);
   border-radius: 2px;
@@ -36,33 +37,34 @@
 /* 2. TRANG CÁ NHÂN & QUẢN LÝ TIN ĐĂNG (profile.html)*/
 .profile-avatar-wrapper {
   position: relative;
-  width: 120px;
-  height: 120px;
-  margin: 0 auto 16px;
+  width: 112px;
+  height: 112px;
+  margin: 0 auto 14px;
 }
 
 .profile-avatar-img {
-  width: 120px;
-  height: 120px;
+  width: 112px;
+  height: 112px;
   object-fit: cover;
   border-radius: 50%;
-  border: 3px solid var(--ct-yellow);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
-  background-color: #f0f0f0;
+  border: 1px solid var(--ct-border);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  background-color: #ffffff;
 }
 
 .profile-avatar-upload-btn {
   position: absolute;
   right: 2px;
   bottom: 2px;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   background-color: var(--ct-orange);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
+  font-size: 0.85rem;
   cursor: pointer;
   border: 2px solid #ffffff;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
@@ -76,17 +78,17 @@
 
 .profile-tab-nav {
   display: flex;
-  border-bottom: 2px solid var(--ct-border);
-  gap: 12px;
-  margin-bottom: 20px;
+  border-bottom: 1px solid var(--ct-border);
+  gap: 16px;
+  margin-bottom: 18px;
 }
 
 .profile-tab-btn {
   background: none;
   border: none;
-  padding: 10px 18px;
+  padding: 10px 14px;
   font-weight: 600;
-  font-size: 1rem;
+  font-size: 0.92rem;
   color: var(--ct-text-muted);
   cursor: pointer;
   position: relative;
@@ -104,12 +106,29 @@
 .profile-tab-btn.active::after {
   content: "";
   position: absolute;
-  bottom: -2px;
+  bottom: -1px;
   left: 0;
   right: 0;
   height: 3px;
   background-color: var(--ct-orange);
   border-radius: 3px 3px 0 0;
+}
+
+.profile-new-btn {
+  border-color: var(--ct-yellow) !important;
+  background-color: #ffffff;
+}
+
+.profile-new-btn:hover {
+  background-color: var(--ct-yellow) !important;
+  color: var(--ct-text-main) !important;
+}
+
+.profile-empty-box {
+  background-color: #fdfdfd;
+  border: 1px solid var(--ct-border);
+  border-radius: 4px;
+  padding: 52px 20px;
 }
 
 .profile-item-row {
@@ -168,30 +187,40 @@
 
 /* 3. TRANG GIỚI THIỆU (about.html)*/
 .about-hero {
-  background: linear-gradient(135deg, rgba(255, 186, 0, 0.15) 0%, rgba(255, 136, 0, 0.1) 100%);
-  border: 1px solid rgba(255, 186, 0, 0.35);
-  border-radius: 12px;
-  padding: 40px 24px;
+  background: #F6EBD1;
+  border: none;
+  border-radius: 4px;
+  padding: 44px 28px;
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 40px;
 }
 
 .about-hero-title {
   font-weight: 800;
-  font-size: 2.2rem;
+  font-size: 2.05rem;
   color: var(--ct-text-main);
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+  letter-spacing: -0.3px;
 }
 
-.about-hero-title span {
-  color: var(--ct-orange);
+.about-hero-desc {
+  max-width: 720px;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #555555;
+  margin-bottom: 0;
+}
+
+.about-hero-desc strong {
+  color: var(--ct-text-main);
+  font-weight: 700;
 }
 
 .about-cat-box {
   background: #ffffff;
   border: 1px solid var(--ct-border);
-  border-radius: var(--ct-radius);
-  padding: 20px 16px;
+  border-radius: 4px;
+  padding: 24px 18px 20px;
   text-align: center;
   height: 100%;
   display: flex;
@@ -215,28 +244,54 @@
   width: 56px;
   height: 56px;
   border-radius: 50%;
-  background: rgba(255, 186, 0, 0.2);
+  background: #FFF1CC;
   color: var(--ct-orange);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.7rem;
+  font-size: 1.65rem;
   margin: 0 auto 14px;
+}
+
+.about-cat-list {
+  background-color: #ffffff;
+  border: 1px solid var(--ct-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+  width: 100%;
+  text-align: left;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ct-text-main);
+  line-height: 1.65;
+  margin-top: auto;
+}
+
+.about-cat-btn {
+  border-color: var(--ct-yellow) !important;
+  border-radius: 6px;
+  font-weight: 500;
+  padding: 7px 12px;
+}
+
+.about-cat-btn:hover {
+  background-color: var(--ct-yellow) !important;
+  color: var(--ct-text-main) !important;
 }
 
 .about-step-card {
   position: relative;
   background: #ffffff;
   border: 1px solid var(--ct-border);
-  border-radius: var(--ct-radius);
-  padding: 24px 20px;
+  border-radius: 4px;
+  padding: 26px 20px 22px;
   height: 100%;
 }
 
 .about-step-num {
   position: absolute;
-  top: -14px;
-  left: 20px;
+  top: -15px;
+  left: 18px;
   width: 32px;
   height: 32px;
   background: var(--ct-orange);
@@ -250,8 +305,18 @@
   box-shadow: 0 2px 6px rgba(255, 136, 0, 0.4);
 }
 
+.about-accordion .accordion-item {
+  border-color: var(--ct-border) !important;
+  overflow: hidden;
+}
+
+.about-accordion .accordion-button {
+  font-weight: 500;
+  color: var(--ct-text-main);
+}
+
 .about-accordion .accordion-button:not(.collapsed) {
-  background-color: rgba(255, 186, 0, 0.15);
+  background-color: #FFEFC1;
   color: var(--ct-text-main);
   font-weight: 700;
   box-shadow: none;
@@ -265,21 +330,41 @@
 .about-team-card {
   background: #ffffff;
   border: 1px solid var(--ct-border);
-  border-radius: var(--ct-radius);
-  padding: 20px;
+  border-radius: 4px;
+  padding: 24px 18px;
   text-align: center;
   height: 100%;
 }
 
+.about-team-avatar {
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  background-color: #FFEFC1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
 .about-team-badge {
   display: inline-block;
-  padding: 4px 10px;
-  font-size: 0.8rem;
+  padding: 5px 14px;
+  font-size: 0.78rem;
   font-weight: 700;
-  background-color: rgba(255, 136, 0, 0.15);
-  color: var(--ct-orange);
-  border-radius: 20px;
-  margin-bottom: 8px;
+  background-color: #FFEFC1;
+  color: var(--ct-text-main);
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+@media (max-width: 575.98px) {
+  .about-hero {
+    padding: 32px 18px;
+  }
+  .about-hero-title {
+    font-size: 1.55rem;
+  }
 }
 
 /* 4. KHUNG GIAO DIỆN CHAT P2P (chat.html)*/

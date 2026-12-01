@@ -298,4 +298,85 @@ async function initGlobalNavbar() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', initGlobalNavbar);
+function initGlobalFooter() {
+  const footer = document.getElementById('global-footer');
+  if (!footer) return;
+
+  const currentFile = window.location.pathname.split('/').pop() || 'index.html';
+  const aiLinkItem = currentFile === 'auth.html'
+    ? ''
+    : '<li><button type="button" id="footer-open-ai-btn">Trợ lý AI</button></li>';
+
+  footer.innerHTML = `
+    <div class="container">
+      <div class="row g-4 justify-content-between">
+        <div class="col-lg-4 col-md-12">
+          <a href="index.html" class="ct-footer-brand">
+            <i class="bi bi-bag-heart-fill text-warning"></i>
+            <span>VNU-RENT</span>
+          </a>
+          <p class="ct-footer-desc">
+            Nền tảng chia sẻ &amp; cho mượn đồ dùng học tập, sinh hoạt dành cho sinh viên Làng Đại học Quốc gia TP.HCM.
+          </p>
+        </div>
+
+        <div class="col-lg-2 col-sm-4 col-6">
+          <h6 class="ct-footer-heading">Danh mục</h6>
+          <ul class="ct-footer-links">
+            <li><a href="category.html?cat=dien-tu">Điện tử</a></li>
+            <li><a href="category.html?cat=tai-lieu">Tài liệu</a></li>
+            <li><a href="category.html?cat=quan-ao">Quần áo</a></li>
+            <li><a href="category.html?cat=dung-cu">Dụng cụ</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-sm-4 col-6">
+          <h6 class="ct-footer-heading">Tiện ích</h6>
+          <ul class="ct-footer-links">
+            <li><a href="index.html">Trang chủ</a></li>
+            <li><a href="borrow-requests.html">Cần mượn đồ</a></li>
+            <li><a href="post-item.html">Đăng tin cho mượn</a></li>
+            <li><a href="chat.html">Chat P2P</a></li>
+            ${aiLinkItem}
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-sm-4 col-12">
+          <h6 class="ct-footer-heading">Về VNU-RENT</h6>
+          <ul class="ct-footer-links">
+            <li><a href="about.html">Giới thiệu chung</a></li>
+            <li><a href="about.html#quy-trinh">Quy trình mượn an toàn</a></li>
+            <li><a href="about.html#faq">Câu hỏi thường gặp (FAQ)</a></li>
+            <li><a href="about.html#team">Nhóm thực hiện</a></li>
+            <li>
+              <a href="https://github.com/blablawithbanana/VNU-RENT-IE104" target="_blank" rel="noopener noreferrer">
+                Mã nguồn <i class="bi bi-box-arrow-up-right" style="font-size: 0.75rem;"></i>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="ct-footer-bottom">
+        <span>VNU-RENT — Làng ĐHQG TP.HCM</span>
+        <span>Đồ án IE104, UIT &middot; Nhóm 6 &copy; 2026</span>
+      </div>
+    </div>
+  `;
+
+  const openAiBtn = document.getElementById('footer-open-ai-btn');
+  if (openAiBtn) {
+    openAiBtn.addEventListener('click', () => {
+      const panel = document.getElementById('vnu-ai-panel');
+      const toggleBtn = document.getElementById('vnu-ai-toggle-btn');
+      if (toggleBtn && (!panel || panel.classList.contains('d-none'))) {
+        toggleBtn.click();
+      }
+    });
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initGlobalNavbar();
+  initGlobalFooter();
+});

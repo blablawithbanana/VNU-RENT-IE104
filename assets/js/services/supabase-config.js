@@ -320,7 +320,7 @@ function initGlobalFooter() {
           </p>
         </div>
 
-        <div class="col-lg-2 col-sm-4 col-6">
+        <div class="col-lg-auto col-sm-4 col-6">
           <h6 class="ct-footer-heading">Danh mục</h6>
           <ul class="ct-footer-links">
             <li><a href="category.html?cat=dien-tu">Điện tử</a></li>
@@ -330,7 +330,7 @@ function initGlobalFooter() {
           </ul>
         </div>
 
-        <div class="col-lg-3 col-sm-4 col-6">
+        <div class="col-lg-auto col-sm-4 col-6">
           <h6 class="ct-footer-heading">Tiện ích</h6>
           <ul class="ct-footer-links">
             <li><a href="index.html">Trang chủ</a></li>
@@ -341,7 +341,7 @@ function initGlobalFooter() {
           </ul>
         </div>
 
-        <div class="col-lg-3 col-sm-4 col-12">
+        <div class="col-lg-auto col-sm-4 col-12">
           <h6 class="ct-footer-heading">Về VNU-RENT</h6>
           <ul class="ct-footer-links">
             <li><a href="about.html">Giới thiệu chung</a></li>

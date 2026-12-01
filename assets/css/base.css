@@ -88,13 +88,105 @@ main#app-main {
   padding: 24px 0 40px;
 }
 
-/* Footer dùng chung (chừa khoảng đáy tránh bị nút nổi Trợ lý AI che) */
+/* Bù chiều cao thanh Navbar dính khi nhảy tới các mục neo (#quy-trinh, #faq, #team) */
+#quy-trinh,
+#faq,
+#team {
+  scroll-margin-top: 84px;
+}
+
+/* Footer nền tối dùng chung (kiểu UIT ConFinder / Dark Minimalist) */
 .ct-footer {
-  background-color: #FFFFFF;
-  border-top: 1px solid var(--ct-border);
-  padding: 24px 0 84px;
+  background-color: #18181B;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 48px 0 28px;
   font-size: 0.9rem;
-  color: var(--ct-text-muted);
+  color: #A1A1AA;
+}
+
+.ct-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.3rem;
+  color: #FFFFFF;
+  text-decoration: none;
+  letter-spacing: -0.4px;
+  margin-bottom: 12px;
+}
+
+.ct-footer-brand:hover {
+  color: var(--ct-yellow);
+}
+
+.ct-footer-desc {
+  color: #A1A1AA;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  max-width: 310px;
+  margin-bottom: 0;
+}
+
+.ct-footer-heading {
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+}
+
+.ct-footer-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.ct-footer-links a,
+.ct-footer-links button {
+  color: #A1A1AA;
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.15s ease;
+}
+
+.ct-footer-links a:hover,
+.ct-footer-links button:hover {
+  color: var(--ct-yellow);
+}
+
+.ct-footer-bottom {
+  margin-top: 36px;
+  padding-top: 20px;
+  padding-right: 165px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: #71717A;
+}
+
+@media (max-width: 767.98px) {
+  .ct-footer {
+    padding: 36px 0 80px;
+  }
+
+  .ct-footer-bottom {
+    padding-right: 0;
+  }
 }
 
 /* Ẩn tạm nút Đăng nhập trong lúc đọc session để chống Auth flash */

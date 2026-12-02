@@ -127,9 +127,6 @@
     const root = document.createElement('div');
     root.id = 'vnu-ai-widget';
     root.className = 'vnu-ai-widget';
-    if (document.getElementById('chat-message-form')) {
-      root.classList.add('vnu-ai-on-chat');
-    }
 
     root.innerHTML = `
       <div id="vnu-ai-panel" class="vnu-ai-panel d-none" role="dialog" aria-label="Trợ lý VNU-RENT AI">

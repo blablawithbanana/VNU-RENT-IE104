@@ -377,8 +377,9 @@
   border: 1px solid var(--ct-border);
   border-radius: 10px;
   overflow: hidden;
-  height: calc(100vh - 190px);
-  min-height: 580px;
+  height: calc(100vh - 96px);
+  height: calc(100dvh - 96px);
+  min-height: 480px;
   display: flex;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
 }
@@ -450,6 +451,10 @@
   flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
+}
+
+.chat-conversation-item .badge {
+  flex-shrink: 0;
 }
 
 .chat-conv-preview {
@@ -534,6 +539,7 @@
   border-radius: 12px;
   font-size: 0.95rem;
   word-break: break-word;
+  overflow-wrap: anywhere;
   position: relative;
   line-height: 1.45;
 }
@@ -588,22 +594,12 @@
 /* Gợi ý tin nhắn nhanh */
 .chat-quick-replies {
   display: flex;
-  gap: 8px;
-  overflow-x: auto;
-  padding: 8px 20px 8px 16px;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 8px 14px;
   background-color: #ffffff;
   border-top: 1px solid var(--ct-border);
-  white-space: nowrap;
-  scrollbar-width: thin;
-}
-
-.chat-quick-replies::-webkit-scrollbar {
-  height: 4px;
-}
-
-.chat-quick-replies::-webkit-scrollbar-thumb {
-  background: #dcdcdc;
-  border-radius: 2px;
+  overflow-x: hidden;
 }
 
 .chat-quick-reply-btn {
@@ -611,9 +607,10 @@
   border: 1px solid #e0e0e0;
   color: #444444;
   border-radius: 20px;
-  font-size: 0.82rem;
-  padding: 4px 12px;
+  font-size: 0.8rem;
+  padding: 4px 10px;
   cursor: pointer;
+  white-space: nowrap;
   transition: all 0.15s;
   flex-shrink: 0;
 }
@@ -681,7 +678,8 @@
 /* Responsive cho điện thoại */
 @media (max-width: 768px) {
   .chat-window-card {
-    height: calc(100vh - 140px);
+    height: calc(100vh - 88px);
+    height: calc(100dvh - 88px);
     min-height: 440px;
     flex-direction: column;
   }
@@ -696,6 +694,14 @@
     max-width: 88%;
   }
   .chat-item-context {
+    display: none;
+  }
+  .chat-quick-replies {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .chat-quick-replies::-webkit-scrollbar {
     display: none;
   }
 }

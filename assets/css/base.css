@@ -11,7 +11,23 @@
   --ct-text-main: #222222;
   --ct-text-muted: #666666;
   --ct-border: #E5E5E5;
-  --ct-radius: 8px;
+  --ct-radius: 10px;
+  --ct-radius-lg: 14px;
+  --ct-surface-warm: #FFFBF2;
+  --ct-surface-amber: #FFF3D6;
+  --ct-surface-subtle: #F7F6F3;
+  --ct-border-warm: #F1DFB5;
+  --ct-border-strong: #D4D4D8;
+  --ct-ink-dark: #18181B;
+  --ct-amber-ink: #8A4F00;
+  --ct-green-soft: #ECFDF3;
+  --ct-red-soft: #FEF2F2;
+  --ct-shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --ct-shadow-sm: 0 2px 8px rgba(24, 24, 27, 0.06), 0 1px 2px rgba(24, 24, 27, 0.04);
+  --ct-shadow-md: 0 8px 24px rgba(24, 24, 27, 0.09), 0 2px 6px rgba(24, 24, 27, 0.05);
+  --ct-shadow-orange: 0 6px 16px rgba(255, 136, 0, 0.28);
+  --ct-focus-ring: 0 0 0 3px rgba(255, 136, 0, 0.28);
+  --ct-focus-dark: 0 0 0 3px rgba(24, 24, 27, 0.16);
 }
 
 body {
@@ -26,7 +42,8 @@ body {
 /* Navbar chuẩn Chợ Tốt */
 .ct-navbar {
   background-color: var(--ct-yellow);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(24, 24, 27, 0.08);
+  box-shadow: 0 2px 8px rgba(24, 24, 27, 0.07);
   padding: 10px 0;
 }
 
@@ -36,6 +53,7 @@ body {
   color: var(--ct-text-main) !important;
   text-decoration: none;
   letter-spacing: -0.5px;
+  border-radius: 6px;
 }
 
 .ct-nav-link {
@@ -43,12 +61,23 @@ body {
   font-weight: 600;
   font-size: 0.95rem;
   padding: 6px 12px !important;
-  border-radius: 6px;
-  transition: background 0.2s;
+  border-radius: 8px;
+  transition: background-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .ct-nav-link:hover {
-  background-color: rgba(255, 255, 255, 0.35);
+  background-color: rgba(255, 255, 255, 0.42);
+}
+
+.ct-nav-link.active {
+  background-color: rgba(255, 255, 255, 0.68) !important;
+  box-shadow: inset 0 0 0 1px rgba(24, 24, 27, 0.1);
+}
+
+.ct-nav-link:focus-visible,
+.ct-brand:focus-visible {
+  outline: none;
+  box-shadow: var(--ct-focus-dark);
 }
 
 .btn-ct-orange {
@@ -58,11 +87,25 @@ body {
   border: none;
   border-radius: var(--ct-radius);
   padding: 8px 18px;
-  transition: background 0.2s;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: background-color 0.18s ease, transform 0.15s ease, box-shadow 0.18s ease;
 }
 
 .btn-ct-orange:hover {
   background-color: var(--ct-orange-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--ct-shadow-orange);
+}
+
+.btn-ct-orange:active {
+  background-color: var(--ct-orange-hover);
+  transform: translateY(0);
+  box-shadow: var(--ct-shadow-xs);
+}
+
+.btn-ct-orange:focus-visible {
+  outline: none;
+  box-shadow: var(--ct-focus-ring);
 }
 
 /* Card & Giá thuê dùng chung */
@@ -70,19 +113,41 @@ body {
   background: var(--ct-card-bg);
   border: 1px solid var(--ct-border);
   border-radius: var(--ct-radius);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: var(--ct-shadow-xs);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
   overflow: hidden;
 }
 
 .ct-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  transform: translateY(-3px);
+  box-shadow: var(--ct-shadow-md);
+  border-color: var(--ct-border-warm);
 }
 
 .ct-price {
   color: var(--ct-red-price);
   font-weight: 700;
   font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ghi đè vòng focus xanh dương mặc định của Bootstrap sang tông cam/đen ấm */
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+  border-color: var(--ct-orange);
+  box-shadow: var(--ct-focus-ring);
+}
+
+.btn:focus-visible,
+.btn-close:focus-visible {
+  outline: none;
+  box-shadow: var(--ct-focus-ring);
+}
+
+.btn-dark:focus-visible,
+.btn-outline-dark:focus-visible {
+  box-shadow: var(--ct-focus-dark);
 }
 
 main#app-main {
@@ -100,7 +165,7 @@ main#app-main {
 /* Footer nền tối dùng chung (kiểu UIT ConFinder / Dark Minimalist) */
 .ct-footer {
   background-color: #18181B;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: 2px solid rgba(255, 186, 0, 0.45);
   padding: 48px 0 28px;
   font-size: 0.9rem;
   color: #A1A1AA;
@@ -167,6 +232,14 @@ main#app-main {
   color: var(--ct-yellow);
 }
 
+.ct-footer-links a:focus-visible,
+.ct-footer-links button:focus-visible,
+.ct-footer-brand:focus-visible {
+  outline: none;
+  border-radius: 4px;
+  box-shadow: var(--ct-focus-ring);
+}
+
 .ct-footer-bottom {
   margin-top: 36px;
   padding-top: 20px;
@@ -209,6 +282,7 @@ main#app-main {
   color: #198754;
   font-weight: 700;
   font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .ct-nav-badge {

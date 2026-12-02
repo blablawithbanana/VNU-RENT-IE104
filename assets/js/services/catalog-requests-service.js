@@ -44,9 +44,14 @@
     const thumbnail = src
       ? `<img class="request-thumb" src="${src}" alt="" loading="lazy" decoding="async">`
       : '<span class="request-thumb request-thumb-placeholder" aria-hidden="true"><i class="bi bi-megaphone"></i></span>';
-    const contact = detailed && request.requester_id !== viewerId
+    const canContact = Boolean(request.requester_id && request.requester_id !== viewerId);
+    const contact = detailed && canContact
       ? `<a class="btn request-contact" href="chat.html?partner_id=${encodeURIComponent(request.requester_id)}"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i>Liên hệ cho mượn</a>`
       : '';
+    const quickChat = !detailed && canContact
+      ? `<a class="btn request-chat-icon" href="chat.html?partner_id=${encodeURIComponent(request.requester_id)}" title="Nhắn tin cho mượn" aria-label="Nhắn tin cho mượn ${escape(request.item_name)}"><i class="bi bi-chat-dots" aria-hidden="true"></i></a>`
+      : '';
+    const byline = `<span class="card-meta request-byline"><i class="bi bi-person-circle" aria-hidden="true"></i>${escape(request.profiles?.username || 'Sinh viên')}</span>`;
     return `<article class="ct-card request-card">
       <div class="request-identity">
         <div>${window.getStatusBadgeHTML(request.status)}<${heading} class="card-name">${escape(request.item_name)}</${heading}></div>
@@ -55,7 +60,7 @@
       <span class="card-meta"><i class="bi bi-wallet2" aria-hidden="true"></i><span><span class="visually-hidden">Giá mong muốn: </span>${escape(request.desired_price)}</span></span>
       <span class="card-meta"><i class="bi bi-clock" aria-hidden="true"></i>${escape(request.desired_duration)}</span>
       ${detailed && request.note ? `<p class="request-note">${escape(request.note)}</p>` : ''}
-      <span class="card-meta request-byline"><i class="bi bi-person-circle" aria-hidden="true"></i>${escape(request.profiles?.username || 'Sinh viên')}</span>
+      ${detailed ? byline : `<div class="request-footer">${byline}${quickChat}</div>`}
       ${contact}
     </article>`;
   }
@@ -116,9 +121,15 @@
   function initHome() {
     const loadItems = () => readRows(newestFirst(window.supabaseClient.from('items')
       .select(itemFields).eq('status', 'available')).limit(8));
+    let viewerId;
+    async function loadHomeRequests() {
+      const [rows, user] = await Promise.all([readRows(openRequests().limit(4)), window.getCurrentUser()]);
+      viewerId = user?.id;
+      return rows;
+    }
     gridLoader('home-items-grid', 'home-items-empty', loadItems, (row) => itemCard(row, 'h3'))();
-    gridLoader('home-requests-grid', 'home-requests-empty', () => readRows(openRequests().limit(4)),
-      (row) => requestCard(row, false))();
+    gridLoader('home-requests-grid', 'home-requests-empty', loadHomeRequests,
+      (row) => requestCard(row, false, viewerId))();
   }
 
   function initCategory() {

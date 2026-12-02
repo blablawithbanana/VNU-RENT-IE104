@@ -48,7 +48,7 @@
     const areaSelect = document.getElementById('profile-area');
 
 if (avatarImg) {
-      const fallbackAvatar = `https://ui-avatars.com/api/?background=FFBA00&color=222222&bold=true&name=${encodeURIComponent(user.profile.username || 'SV')}`;
+      const fallbackAvatar = `https://ui-avatars.com/api/?background=FFFFFF&color=222222&bold=true&name=${encodeURIComponent(user.profile.username || 'SV')}`;
       avatarImg.src = user.profile.avatar_url || fallbackAvatar;
     }
 
@@ -192,11 +192,11 @@ if (emailInput) {
 
       if (!items || items.length === 0) {
         listContainer.innerHTML = `
-          <div class="text-center py-5 bg-white rounded border">
-            <i class="bi bi-box2 text-muted" style="font-size: 2.5rem;"></i>
-            <h6 class="mt-3 text-secondary">Bạn chưa đăng tin cho mượn món đồ nào</h6>
+          <div class="text-center profile-empty-box">
+            <i class="bi bi-box2 text-secondary" style="font-size: 2.5rem;"></i>
+            <h6 class="mt-3 fw-semibold text-dark">Bạn chưa đăng tin cho mượn món đồ nào</h6>
             <p class="text-muted small">Chia sẻ đồ dùng không dùng tới để hỗ trợ bạn bè cùng Làng ĐHQG!</p>
-            <a href="post-item.html" class="btn btn-ct-orange btn-sm mt-2">
+            <a href="post-item.html" class="btn btn-ct-orange rounded-pill px-4 py-2 mt-2">
               <i class="bi bi-plus-circle me-1"></i>Đăng tin ngay
             </a>
           </div>
@@ -248,11 +248,11 @@ if (emailInput) {
         </div>
       </div>
       <div class="profile-item-actions">
-        <button type="button" class="btn btn-sm ${isAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status" data-id="${item.id}" data-status="${item.status}">
+        <button type="button" class="btn btn-sm rounded-pill px-3 ${isAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status" data-id="${item.id}" data-status="${item.status}">
           <i class="bi ${isAvailable ? 'bi-lock' : 'bi-unlock'} me-1"></i>
           <span>${isAvailable ? 'Đánh dấu Đang cho mượn' : 'Đánh dấu Còn trống'}</span>
         </button>
-        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-item" data-id="${item.id}" title="Xóa tin này">
+        <button type="button" class="btn btn-sm rounded-pill px-2 btn-outline-danger btn-delete-item" data-id="${item.id}" title="Xóa tin này">
           <i class="bi bi-trash"></i>
         </button>
       </div>
@@ -285,7 +285,7 @@ if (emailInput) {
       button.setAttribute('data-status', newStatus);
       const isNowAvailable = newStatus === 'available';
 
-      button.className = `btn btn-sm ${isNowAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status`;
+      button.className = `btn btn-sm rounded-pill px-3 ${isNowAvailable ? 'btn-outline-secondary' : 'btn-outline-success'} btn-toggle-status`;
       button.innerHTML = `
         <i class="bi ${isNowAvailable ? 'bi-lock' : 'bi-unlock'} me-1"></i>
         <span>${isNowAvailable ? 'Đánh dấu Đang cho mượn' : 'Đánh dấu Còn trống'}</span>
@@ -356,11 +356,11 @@ if (emailInput) {
 
       if (!requests || requests.length === 0) {
         listContainer.innerHTML = `
-          <div class="text-center py-5 bg-white rounded border">
-            <i class="bi bi-megaphone text-muted" style="font-size: 2.5rem;"></i>
-            <h6 class="mt-3 text-secondary">Bạn chưa có yêu cầu cần mượn nào</h6>
+          <div class="text-center profile-empty-box">
+            <i class="bi bi-megaphone text-secondary" style="font-size: 2.5rem;"></i>
+            <h6 class="mt-3 fw-semibold text-dark">Bạn chưa có yêu cầu cần mượn nào</h6>
             <p class="text-muted small">Đang cần gấp giáo trình, máy tính hay dụng cụ? Đăng yêu cầu để sinh viên quanh bạn giúp đỡ.</p>
-            <a href="borrow-requests.html" class="btn btn-ct-orange btn-sm mt-2">
+            <a href="borrow-requests.html" class="btn btn-ct-orange rounded-pill px-4 py-2 mt-2">
               <i class="bi bi-send me-1"></i>Đăng yêu cầu mượn
             </a>
           </div>
@@ -411,15 +411,15 @@ if (emailInput) {
       </div>
       <div class="profile-item-actions">
         ${isOpen ? `
-          <button type="button" class="btn btn-sm btn-outline-success btn-close-request" data-id="${req.id}">
+          <button type="button" class="btn btn-sm rounded-pill px-3 btn-outline-success btn-close-request" data-id="${req.id}">
             <i class="bi bi-check-circle me-1"></i>Đã mượn được
           </button>
         ` : `
-          <button type="button" class="btn btn-sm btn-secondary" disabled>
+          <button type="button" class="btn btn-sm rounded-pill px-3 btn-secondary" disabled>
             <i class="bi bi-check2-all me-1"></i>Đã hoàn thành
           </button>
         `}
-        <button type="button" class="btn btn-sm btn-outline-danger btn-delete-request" data-id="${req.id}" title="Xóa yêu cầu này">
+        <button type="button" class="btn btn-sm rounded-pill px-2 btn-outline-danger btn-delete-request" data-id="${req.id}" title="Xóa yêu cầu này">
           <i class="bi bi-trash"></i>
         </button>
       </div>
@@ -448,7 +448,7 @@ if (emailInput) {
 
       if (error) throw error;
 
-      button.className = 'btn btn-sm btn-secondary';
+      button.className = 'btn btn-sm rounded-pill px-3 btn-secondary';
       button.innerHTML = '<i class="bi bi-check2-all me-1"></i>Đã hoàn thành';
       button.disabled = true;
 

@@ -44,14 +44,20 @@
   padding: .35rem .35rem .35rem .9rem;
   background: var(--ct-card-bg);
   border-radius: var(--ct-radius);
+  transition: box-shadow 0.15s ease;
+}
+
+.home-search:focus-within {
+  box-shadow: 0 0 0 2px var(--ct-text-main);
 }
 
 .home-search input {
   flex: 1;
   min-width: 0;
   border: 0;
-  padding: .4rem 0;
+  padding: .4rem .25rem;
   background: transparent;
+  outline: none;
 }
 
 .fe1-primary {

@@ -279,14 +279,14 @@
         const timeStr = conv.lastMessage ? formatTime(conv.lastMessage.created_at) : 'Mới';
         const unreadBadge =
           conv.unreadCount > 0
-            ? `<span class="badge bg-danger rounded-pill" style="font-size: 0.7rem;">${conv.unreadCount}</span>`
+            ? `<span class="badge bg-danger rounded-pill flex-shrink-0" style="font-size: 0.7rem;">${conv.unreadCount}</span>`
             : '';
 
         return `
           <div class="chat-conversation-item ${isActive ? 'active' : ''}" data-partner-id="${window.escapeHTML(conv.partnerId)}">
             <img src="${window.escapeHTML(avatar)}" alt="Avatar" class="chat-avatar-thumb">
             <div class="flex-grow-1 min-w-0">
-              <div class="d-flex justify-content-between align-items-baseline mb-1 gap-1">
+              <div class="d-flex justify-content-between align-items-baseline mb-1 gap-2 min-w-0">
                 <strong class="text-dark text-truncate" style="font-size: 0.95rem;">${window.escapeHTML(conv.partner.username)}</strong>
                 <small class="text-muted flex-shrink-0" style="font-size: 0.75rem;">${window.escapeHTML(timeStr)}</small>
               </div>

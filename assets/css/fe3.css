@@ -358,6 +358,15 @@
   margin-bottom: 10px;
 }
 
+@media (max-width: 575.98px) {
+  .about-hero {
+    padding: 32px 18px;
+  }
+  .about-hero-title {
+    font-size: 1.55rem;
+  }
+}
+
 /* 4. KHUNG GIAO DIỆN CHAT P2P (chat.html)*/
 .min-w-0 {
   min-width: 0 !important;
@@ -669,140 +678,24 @@
   background-color: #f5f5f5;
 }
 
-/* Fix chống đè icon & tràn chữ dùng chung */
-.profile-tab-nav { overflow-x: auto; scrollbar-width: none; }
-.profile-tab-nav::-webkit-scrollbar { display: none; }
-.profile-tab-btn,
-.profile-item-actions .btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.profile-item-content { overflow-wrap: anywhere; }
-.profile-item-content i.bi,
-.profile-item-actions .btn i.bi,
-.about-accordion .accordion-button i { flex-shrink: 0; }
-.profile-item-actions .btn i.bi { margin-right: 0 !important; }
-.profile-item-content p { display: flex; align-items: flex-start; gap: 5px; }
-.profile-item-content p i.bi { margin-top: 2px; margin-right: 0 !important; }
-.profile-item-actions { flex-shrink: 0; }
-.chat-header > .min-w-0 { flex: 1 1 0%; }
-
-/* Tablet (<= 991.98px) */
-@media (max-width: 991.98px) {
-  .fe3-section-title { font-size: 1.05rem; margin-bottom: 14px; }
-  .profile-avatar-wrapper, .profile-avatar-img { width: 88px; height: 88px; }
-  .profile-avatar-upload-btn { width: 28px; height: 28px; font-size: 0.78rem; right: 0; bottom: 0; }
-
-  .about-hero { padding: 26px 18px; margin-bottom: 26px; }
-  .about-hero-title { font-size: 1.55rem; }
-  .about-cat-box, .about-team-card { padding: 16px 12px; }
-  .about-cat-icon, .about-team-avatar { width: 46px; height: 46px; font-size: 1.3rem; margin-bottom: 10px; }
-  .about-step-card { padding: 20px 14px 14px; }
-  .about-step-num { width: 28px; height: 28px; top: -12px; left: 14px; font-size: 0.85rem; }
-
-  .chat-window-card { height: calc(100vh - 150px); min-height: 460px; }
-  .chat-sidebar { width: 240px; flex: 0 0 240px; }
-  .chat-sidebar-header, .chat-conversation-item { padding: 10px 12px; }
-  .chat-avatar-thumb { width: 38px; height: 38px; }
-  .chat-item-context { max-width: 44%; font-size: 0.78rem; padding: 3px 8px; }
-  .chat-bubble-row { max-width: 82%; }
-}
-
-/* Phone (<= 767.98px) */
-@media (max-width: 767.98px) {
-  main#app-main h1.h3 { font-size: 1.25rem; }
-  .profile-tab-nav { gap: 6px; margin-bottom: 12px; }
-  .profile-tab-btn { padding: 8px 10px; font-size: 0.82rem; }
-  .profile-empty-box { padding: 28px 14px; }
-
-  /* Đổi item thành lưới 2 tầng để icon/chữ không bị ép đè nhau */
-  .profile-item-row {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    align-items: start;
-    gap: 10px 12px;
-    padding: 12px;
-    margin-bottom: 10px;
-  }
-  .profile-item-thumb { width: 64px; height: 52px; }
-  .profile-item-row > .rounded-circle { width: 38px !important; height: 38px !important; }
-  .profile-item-row > .rounded-circle i { font-size: 1.05rem !important; }
-  .profile-item-title {
-    font-size: 0.94rem;
-    white-space: normal;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-  }
-  .profile-item-content .d-flex { gap: 4px 8px !important; font-size: 0.8rem; }
-  .profile-item-actions {
-    grid-column: 1 / -1;
-    width: 100%;
-    justify-content: flex-end;
-    padding-top: 8px;
-    border-top: 1px solid #f0f0f0;
-    gap: 6px;
-  }
-  .profile-item-actions .btn { font-size: 0.78rem; padding: 4px 10px !important; }
-
-  /* Chat mobile */
+/* Responsive cho điện thoại */
+@media (max-width: 768px) {
   .chat-window-card {
-    height: calc(100vh - 120px);
-    height: calc(100dvh - 120px);
-    min-height: 420px;
+    height: calc(100vh - 140px);
+    min-height: 440px;
     flex-direction: column;
   }
   .chat-sidebar {
     width: 100%;
-    flex: 0 0 auto;
-    height: auto;
-    max-height: 140px;
+    flex: 0 0 150px;
+    height: 150px;
     border-right: none;
     border-bottom: 1px solid var(--ct-border);
   }
-  .chat-sidebar-header, .chat-conversation-item { padding: 8px 12px; font-size: 0.9rem; }
-  .chat-avatar-thumb, #chat-partner-avatar { width: 34px !important; height: 34px !important; }
-  .chat-conv-preview { font-size: 0.78rem; }
-  .chat-header { padding: 8px 12px; }
-  .chat-item-context { display: none !important; }
-  .chat-messages-container { padding: 10px 12px; gap: 10px; }
-  .chat-bubble-row { max-width: 88%; }
-  .chat-bubble { padding: 8px 12px; font-size: 0.88rem; }
-  .chat-bubble img, .chat-bubble video { max-width: 100%; max-height: 170px; }
-  .chat-quick-replies { padding: 6px 10px; gap: 6px; }
-  .chat-quick-reply-btn { font-size: 0.76rem; padding: 4px 10px; }
-  .chat-input-bar { padding: 8px 10px; }
-  .chat-input-wrapper { gap: 6px; }
-  .chat-attach-btn { font-size: 1.15rem; padding: 4px 6px; }
-  #chat-text-input { font-size: 0.88rem; padding: 6px 12px; min-width: 0; }
-  #chat-send-btn { padding: 6px 12px; font-size: 0.88rem; }
-}
-
-/* Phone nhỏ (<= 575.98px) */
-@media (max-width: 575.98px) {
-  .about-hero { padding: 18px 14px; margin-bottom: 20px; }
-  .about-hero-title { font-size: 1.28rem; margin-bottom: 8px; }
-  .about-hero-desc { font-size: 0.85rem; line-height: 1.5; }
-  .about-hero .btn { padding: 7px 14px !important; font-size: 0.85rem; }
-
-  .about-cat-box, .about-team-card { padding: 12px 10px; }
-  .about-cat-icon, .about-team-avatar { width: 38px; height: 38px; font-size: 1.1rem; margin-bottom: 8px; }
-  .about-team-avatar i { font-size: 1.1rem !important; }
-  .about-cat-box h5, .about-team-card h6 { font-size: 0.88rem; margin-bottom: 4px !important; }
-  .about-cat-box > p { font-size: 0.74rem; line-height: 1.35; margin-bottom: 8px !important; }
-  .about-team-card p { font-size: 0.74rem; line-height: 1.35; }
-  .about-team-card .badge { font-size: 0.68rem; padding: 3px 8px !important; }
-  .about-cat-list { padding: 6px 8px; font-size: 0.7rem; line-height: 1.4; }
-  .about-cat-btn { font-size: 0.74rem; padding: 5px 8px; margin-top: 8px !important; }
-
-  .about-step-card { display: flex; align-items: flex-start; gap: 10px; padding: 12px; }
-  .about-step-num { position: static; flex-shrink: 0; width: 26px; height: 26px; font-size: 0.8rem; }
-  .about-step-card > .mt-2 { margin-top: 0 !important; min-width: 0; }
-  .about-step-card h6 { font-size: 0.88rem; margin-bottom: 4px !important; }
-
-  .about-accordion .accordion-button { padding: 10px 12px; font-size: 0.86rem; gap: 6px; }
-  .about-accordion .accordion-body { padding: 10px 12px; font-size: 0.82rem; }
+  .chat-bubble-row {
+    max-width: 88%;
+  }
+  .chat-item-context {
+    display: none;
+  }
 }

@@ -67,7 +67,7 @@
     <div class="container">
       
       <!-- Tiêu đề trang -->
-      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 mb-lg-4">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-4">
         <div>
           <h1 class="h3 fw-bold mb-1">Trang cá nhân & Quản lý tin</h1>
           <p class="text-muted small mb-0">Cập nhật hồ sơ sinh viên và theo dõi các tin đăng đồ dùng của bạn</p>
@@ -77,11 +77,11 @@
         </button>
       </div>
 
-      <div class="row g-3 g-lg-4 align-items-start">
+      <div class="row g-4 align-items-start">
         
         <!-- CỘT TRÁI: HỒ SƠ CÁ NHÂN -->
-        <div class="col-12 col-lg-4">
-          <div class="fe3-card p-3 p-lg-4">
+        <div class="col-lg-4 col-md-5">
+          <div class="fe3-card p-4">
             <h2 class="fe3-section-title">Hồ sơ cá nhân</h2>
 
             <!-- Khung thông báo hồ sơ -->
@@ -101,43 +101,41 @@
 
             <!-- Form hồ sơ cá nhân -->
             <form id="profile-form">
-              <div class="row g-2 g-md-3">
-                <div class="col-12 col-sm-6 col-lg-12">
-                  <label for="profile-username" class="form-label fw-semibold small mb-1">Họ và tên / Biệt danh <span class="text-danger">*</span></label>
-                  <div class="input-group">
-                    <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
-                    <input type="text" id="profile-username" class="form-control" placeholder="Nhập tên hiển thị" required>
-                  </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-12">
-                  <label for="profile-email" class="form-label fw-semibold small mb-1">Email sinh viên (Không thể đổi)</label>
-                  <div class="input-group">
-                    <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
-                    <input type="email" id="profile-email" class="form-control profile-email-locked" disabled readonly>
-                  </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-12">
-                  <label for="profile-phone" class="form-label fw-semibold small mb-1">Số điện thoại liên hệ</label>
-                  <div class="input-group">
-                    <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
-                    <input type="tel" id="profile-phone" class="form-control" placeholder="Ví dụ: 0912345678">
-                  </div>
-                </div>
-
-                <div class="col-12 col-sm-6 col-lg-12">
-                  <label for="profile-area" class="form-label fw-semibold small mb-1">Khu vực tại Làng ĐHQG <span class="text-danger">*</span></label>
-                  <div class="input-group">
-                    <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
-                    <select id="profile-area" class="form-select" required>
-                      <!-- Options được render tự động qua window.VNU_AREAS -->
-                    </select>
-                  </div>
+              <div class="mb-3">
+                <label for="profile-username" class="form-label fw-semibold small">Họ và tên / Biệt danh <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-person"></i></span>
+                  <input type="text" id="profile-username" class="form-control" placeholder="Nhập tên hiển thị" required>
                 </div>
               </div>
 
-              <button type="submit" id="profile-save-btn" class="btn btn-ct-orange rounded-pill w-100 py-2 mt-3">
+              <div class="mb-3">
+                <label for="profile-email" class="form-label fw-semibold small">Email sinh viên (Không thể đổi)</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-envelope"></i></span>
+                  <input type="email" id="profile-email" class="form-control profile-email-locked" disabled readonly>
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="profile-phone" class="form-label fw-semibold small">Số điện thoại liên hệ</label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-telephone"></i></span>
+                  <input type="tel" id="profile-phone" class="form-control" placeholder="Ví dụ: 0912345678">
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label for="profile-area" class="form-label fw-semibold small">Khu vực tại Làng ĐHQG <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text bg-light"><i class="bi bi-geo-alt"></i></span>
+                  <select id="profile-area" class="form-select" required>
+                    <!-- Options được render tự động qua window.VNU_AREAS -->
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" id="profile-save-btn" class="btn btn-ct-orange rounded-pill w-100 py-2">
                 <i class="bi bi-check2-circle me-1"></i>Lưu thay đổi
               </button>
             </form>
@@ -146,8 +144,8 @@
         </div>
 
         <!-- CỘT PHẢI: QUẢN LÝ TIN ĐĂNG & YÊU CẦU MƯỢN -->
-        <div class="col-12 col-lg-8">
-          <div class="fe3-card p-3 p-lg-4">
+        <div class="col-lg-8 col-md-7">
+          <div class="fe3-card p-4">
             
             <!-- Tab Navigation chuyển đổi -->
             <div class="profile-tab-nav">
